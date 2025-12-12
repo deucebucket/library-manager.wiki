@@ -35,12 +35,17 @@ Library Manager automatically fixes messy audiobook folder names using real book
 
 ## Features
 
-- Multi-source metadata (Audnexus, OpenLibrary, Google Books, Hardcover)
-- AI verification with Gemini or OpenRouter
-- Series grouping (Audiobookshelf-compatible)
-- Smart narrator preservation
-- Undo any fix
-- Web dashboard
+- **50M+ book database** - Search titles, authors, series, years
+- **Multi-source metadata** - Audnexus, OpenLibrary, Google Books, Hardcover
+- **AI verification** - Gemini or OpenRouter
+- **Series grouping** - Audiobookshelf-compatible
+- **Custom naming templates** - Build your own folder structure
+- **Manual book matching** - Search database when auto-match fails
+- **Smart filename cleaning** - Handles YouTube rips and messy downloads
+- **Metadata completeness** - See which books need more data
+- **Version-aware** - Different narrators/editions get separate folders
+- **Backup & restore** - Protect your configuration
+- **Undo any fix** - Safe and reversible
 
 ## Getting Help
 

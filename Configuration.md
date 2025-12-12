@@ -29,16 +29,33 @@ All settings are configured through the web UI at **Settings**.
 - Bug report generator
 - Live logs
 
-## Naming Formats
+## Custom Naming Templates
 
-| Format | Example |
-|--------|---------|
-| `author/title` | `Brandon Sanderson/Mistborn/` |
-| `author - title` | `Brandon Sanderson - Mistborn/` |
+Build your own folder structure using tags:
+
+| Tag | Description | Example |
+|-----|-------------|---------|
+| `{author}` | Author name | Brandon Sanderson |
+| `{title}` | Book title | The Final Empire |
+| `{series}` | Series name | Mistborn |
+| `{series_num}` | Book number | 1 |
+| `{narrator}` | Narrator name | Michael Kramer |
+| `{year}` | Publication year | 2006 |
+| `{edition}` | Edition info | 30th Anniversary |
+| `{variant}` | Format variant | Graphic Audio |
+
+**Example templates:**
+```
+{author}/{title}                           → Brandon Sanderson/The Final Empire/
+{author}/{series}/{series_num} - {title}   → Brandon Sanderson/Mistborn/1 - The Final Empire/
+{author} - {title} ({narrator})            → Brandon Sanderson - The Final Empire (Michael Kramer)/
+```
+
+Missing data is automatically cleaned up - empty tags disappear.
 
 ## Series Grouping
 
-When enabled, books in a series get organized as:
+When enabled (or using `{series}` in template), books get organized as:
 
 ```
 Author/Series Name/1 - Book Title/
@@ -46,6 +63,13 @@ Author/Series Name/2 - Book Title/
 ```
 
 Standalone books stay as `Author/Title/`.
+
+## Backup & Restore
+
+Found in **Settings → Advanced**:
+- **Download backup** - Creates .zip with settings, groups, database
+- **Restore backup** - Upload previous backup
+- Current state backed up before restore (just in case)
 
 ## Rate Limits
 

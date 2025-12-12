@@ -72,7 +72,7 @@ Yes! Add multiple paths in Settings (one per line), or mount multiple volumes in
 
 ### Does it preserve narrator versions?
 
-Yes! If your folder has `(Narrator Name)` at the end, it keeps them separate.
+Yes! Different narrators get their own folders: `Book Title {Ray Porter}/` vs `Book Title {Jim Dale}/`
 
 ### What about ebooks mixed with audiobooks?
 
@@ -81,3 +81,19 @@ The app detects ebook files and flags them but won't move them. You'll see a not
 ### Can I exclude certain folders?
 
 Folders like `metadata/`, `tmp/`, `cache/` are automatically skipped. For custom exclusions, you'd need to move them outside your library path for now.
+
+### What about YouTube rips with no metadata?
+
+The app cleans up messy filenames automatically - strips "Audiobook", "Full Audiobook", "Complete", "Unabridged", years, quality markers, etc. Then searches based on the cleaned title.
+
+### Can I search by author or series?
+
+Yes! The search covers titles, authors, series names, and years. Type "jordan" to find Robert Jordan, "2023" for books from that year, etc.
+
+### How do I know if a book has complete metadata?
+
+Search results show a completeness percentage (0-100%). Hover to see which fields are missing. Green = complete, red = needs work.
+
+### Can I manually match a book?
+
+Yes! Click the edit (pencil) button on any queue item to search the 50M+ book database manually and select the correct match.
