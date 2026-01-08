@@ -1,139 +1,90 @@
 # Visual Walkthrough
 
-A guide to Library Manager's interface and setup process.
+A visual guide to Library Manager's setup wizard and interface.
 
 ---
 
 ## First Launch: The Setup Wizard
 
-When you first open Library Manager with no configuration, you'll see a **Setup Wizard** that walks you through initial setup in 6 steps:
-
-### Step 1: Welcome
-A friendly introduction explaining what the app does. Just click **"Get Started"** to begin.
-
-### Step 2: Library Paths
-Tell the app where your audiobooks live:
-- **Docker users:** Enter `/audiobooks` (maps to your mounted volume)
-- **Direct install:** Enter the actual path like `/mnt/audiobooks` or `D:\Audiobooks`
-- Click **"Check Path"** to verify it's valid before continuing
-
-### Step 3: Media Type
-Choose what you're organizing:
-- **Audiobooks only** (default)
-- **Ebooks only**
-- **Both** - manages audiobooks and ebooks together
-
-### Step 4: AI Provider
-How should the app identify your books?
-- **OpenRouter (Free)** - Works immediately, may have rate limits
-- **Google Gemini** - Fast and accurate, needs free API key
-- **Ollama (Local)** - Runs AI on your own computer
-
-### Step 5: Safety Settings
-Control how automated the fixes are:
-- **Auto-Apply Fixes** - OFF = review everything, ON = auto-fix safe changes
-- **Approval for Author Changes** - Recommended ON to catch mistakes
-
-### Step 6: Review & Finish
-Confirm your choices and click **"Complete Setup"** to start scanning your library.
+When you first open Library Manager with no configuration, you'll see a **Setup Wizard** that guides you through setup in 6 steps.
 
 > **Note:** The wizard only appears for fresh installs. Existing users skip straight to the Dashboard.
 
 ---
 
-## The Dashboard
+### Step 1: Welcome
 
-After setup (or for existing users), you land on the **Dashboard**:
+![Welcome](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-1-welcome.png)
 
-**What you'll see:**
-- 📦 **Total Books** - How many books are in your library
-- 📋 **In Queue** - Books waiting for AI identification
-- ✅ **Fixed** - Successfully renamed books
-- ⏳ **Pending Fixes** - Suggested changes waiting for your approval
-- 📜 **Recent Activity** - Latest 15 processing results
-- ⚙️ **Current Configuration** - Quick view of your settings
+A friendly introduction showing the 3-step process: **Scan → Identify → Fix**. Click **"Get Started"** to begin.
 
 ---
 
-## The Library Page
+### Step 2: Library Paths
 
-Click **Library** in the navigation menu to see all your books.
+![Library Paths](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-2-paths.png)
 
-**Filter tabs across the top:**
-| Tab | What it shows |
-|-----|--------------|
-| All | Every book in your library |
-| Pending | Fixes waiting for approval |
-| Orphans | Loose files needing organization |
-| Queue | Books being processed by AI |
-| Fixed | Successfully renamed |
-| Verified | Confirmed correct (no changes needed) |
-| Errors | Processing failures |
-| Attention | Needs manual review |
-| Locked | Won't be auto-processed |
+Tell the app where your audiobooks are stored:
+- **Docker users:** Enter `/audiobooks` (maps to your mounted volume)
+- **Direct install:** Enter the actual path like `/mnt/audiobooks` or `D:\Audiobooks`
 
-**Action buttons:**
-- 🔍 **Scan Library** - Find new/changed books
-- ▶️ **Process Queue** - Run AI identification
-- ✅ **Apply All Pending** - Batch-apply suggested fixes
-
-**Per-book actions:**
-- ✏️ Edit - Manually correct metadata
-- ✓ Apply - Accept the suggested fix
-- ✗ Dismiss - Reject the suggestion
+You can add multiple paths. Each is validated before you continue.
 
 ---
 
-## Settings Page
+### Step 3: Media Type
 
-Five tabs covering all configuration:
+![Media Type](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-3-media.png)
 
-### 📁 Library Tab
-- **Library Paths** - Folders to scan (one per line)
-- **Folder Naming** - Format template (Audiobookshelf, Plex, custom)
-- **Series Grouping** - Put series in `Author/Series/# - Title/` format
-- **Watch Folder** - Auto-process new downloads from a folder
-- **Ebook Management** - Enable/disable ebook handling
-
-### 🤖 AI Setup Tab
-- **AI Provider** dropdown - OpenRouter, Gemini, or Ollama
-- **API Key** field - Your key for the selected provider
-- Model selection (for providers with multiple models)
-
-### 🛡️ Safety Tab
-- **Auto-Apply Fixes** - Toggle automatic renaming
-- **Require Approval for Author Changes** - Block drastic changes
-
-### ⚙️ Processing Tab
-- Batch sizes, intervals, and processing options
-
-### 🔧 Advanced Tab
-- Database tools, backup/restore, debug options
+Choose what you're organizing:
+- **Audiobooks Only** - MP3, M4B, and other audio files (default)
+- **Ebooks Only** - EPUB, PDF, MOBI files
+- **Both** - Manage audiobooks and ebooks together
 
 ---
 
-## Typical Workflow
+### Step 4: AI Provider
 
-```
-1. First run     → Wizard guides setup
-2. Dashboard     → See library overview
-3. Library       → "Scan Library" to find books
-4. Library       → "Process Queue" to identify them
-5. Library       → Review "Pending", apply good fixes
-6. Repeat        → As you add books, scan & process
-```
+![AI Provider](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-4-ai.png)
+
+How should the app identify your books?
+- **Free Cloud AI** (Recommended) - Works immediately, may have rate limits
+- **Google Gemini** - Fast and accurate, requires a free API key
+- **Ollama (Local)** - Run AI on your own computer
 
 ---
 
-## Quick Tips
+### Step 5: Safety Settings
 
-| Tip | Why |
-|-----|-----|
-| Start with Auto-Fix OFF | Review results until you trust them |
-| Check Pending tab regularly | See what changes are suggested |
-| Use Watch Folder | Automate new downloads |
-| Look at Errors tab | Find processing problems |
-| Backup before big changes | Settings → Advanced → Backup |
+![Safety Settings](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-5-safety.png)
+
+Control how automated the fixes are:
+- **Auto-Fix Mode** - OFF = review everything, ON = auto-fix safe changes
+- **Trust the Process** - ON = apply moderate-confidence fixes too
+
+**Tip:** Start with both OFF until you trust the results.
+
+---
+
+### Step 6: Review & Finish
+
+![Review](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-6-review.png)
+
+Confirm your settings and click **"Start Scanning!"** to begin organizing your library.
+
+---
+
+## After Setup
+
+Once the wizard completes, you'll land on the **Dashboard** showing:
+- Stats cards (Total Books, Queue, Fixed, Pending)
+- Recent Activity feed
+- Current Configuration summary
+
+From there:
+1. Go to **Library** to see your scanned books
+2. Click **Process Queue** to identify them
+3. Review **Pending** fixes and apply the ones you agree with
 
 ---
 
