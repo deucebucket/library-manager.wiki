@@ -12,6 +12,7 @@ Welcome! This wiki contains detailed documentation for Library Manager.
 
 - [[Installation]] - Get up and running (for technical users)
 - [[Docker Setup]] - Docker/UnRaid/Synology guide
+- [[Visual Walkthrough]] - See the interface and setup wizard explained
 - [[Configuration]] - All settings explained
 - [[How It Works]] - Understanding the metadata pipeline
 - [[Troubleshooting]] - Common issues and fixes
