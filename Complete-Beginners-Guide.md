@@ -18,11 +18,10 @@ You found this project on GitHub. GitHub is just a website where people share co
 
 | Method | Difficulty | Best For |
 |--------|------------|----------|
-| **Docker** (recommended) | Easy | NAS users, UnRaid, Synology, anyone who wants simple updates |
-| **Direct Python** | Medium | Linux users comfortable with command line |
-| **Windows** | Coming soon | Windows desktop users |
+| **Docker** (recommended) | Easy | Windows, Mac, Linux, NAS (UnRaid, Synology) - simplest updates |
+| **Direct Python** | Medium | Any OS - if you're comfortable with command line |
 
-**If you're not sure, use Docker.** It's the easiest to install and update.
+**If you're not sure, use Docker.** It works on Windows, Mac, and Linux, and updates are just one command.
 
 ---
 
