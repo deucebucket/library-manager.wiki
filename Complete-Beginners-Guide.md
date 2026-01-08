@@ -85,10 +85,12 @@ docker run -d \
 - `/path/to/your/audiobooks` with where your audiobooks actually are
 - `/path/to/config/folder` with the folder you created in Step 2
 
-**Example (Windows):**
-```bash
+**Example (Windows) - run this in PowerShell or Command Prompt:**
+```
 docker run -d --name library-manager --restart unless-stopped -p 5757:5757 -v "D:\Audiobooks:/audiobooks" -v "C:\docker\library-manager:/data" ghcr.io/deucebucket/library-manager:latest
 ```
+
+> **Windows tip:** Press `Win + X` then click "Terminal" or "PowerShell" to open a command prompt. Paste the command above (right-click to paste), but change `D:\Audiobooks` to your actual audiobook folder path.
 
 **Example (Linux/Mac):**
 ```bash
@@ -128,17 +130,19 @@ sudo apt update && sudo apt install python3 python3-pip python3-venv git
 
 ### Step 2: Download the App
 
-Open a terminal/command prompt and run:
+**Easiest way (no git needed):**
+1. Go to the [releases page](https://github.com/deucebucket/library-manager/releases)
+2. Download the "Source code (zip)" file
+3. Extract it to a folder (e.g., `C:\library-manager` on Windows)
+4. Open a terminal in that folder:
+   - **Windows:** Open the folder in File Explorer, click the address bar, type `cmd`, press Enter
+   - **Mac/Linux:** Right-click in folder → "Open Terminal"
 
+**Or with git:**
 ```bash
 git clone https://github.com/deucebucket/library-manager.git
 cd library-manager
 ```
-
-**Don't have git?**
-- Download the ZIP file from the [releases page](https://github.com/deucebucket/library-manager/releases)
-- Extract it somewhere
-- Open a terminal in that folder
 
 ### Step 3: Install Requirements
 
