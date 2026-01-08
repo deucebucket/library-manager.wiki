@@ -4,9 +4,13 @@
 
 Welcome! This wiki contains detailed documentation for Library Manager.
 
+## New Here?
+
+**[[Complete Beginner's Guide]]** - Start here if you've never used GitHub or Docker before. Step-by-step instructions from download to running app.
+
 ## Quick Links
 
-- [[Installation]] - Get up and running
+- [[Installation]] - Get up and running (for technical users)
 - [[Docker Setup]] - Docker/UnRaid/Synology guide
 - [[Configuration]] - All settings explained
 - [[How It Works]] - Understanding the metadata pipeline
