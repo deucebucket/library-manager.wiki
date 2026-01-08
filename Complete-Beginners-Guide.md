@@ -183,10 +183,14 @@ What are you organizing?
 
 ![AI Provider](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-4-ai.png)
 
-How should it identify your books?
-- **Free Cloud AI** (Recommended) - Works immediately, may have rate limits during busy times
-- **Google Gemini** - Fast and accurate, needs a free API key
-- **Ollama (Local)** - Runs AI on your own computer (advanced)
+How should it identify your books? All cloud options need a free API key.
+- **Google Gemini** (Recommended) - Fast, accurate, 1,500 free requests/day
+- **OpenRouter** - Access to many AI models, lower rate limits on free tier
+- **Ollama (Local)** - Runs AI on your own computer, no API key needed
+
+**Getting API Keys:**
+- **Gemini:** Go to [Google AI Studio](https://aistudio.google.com/apikey), sign in, click "Create API Key"
+- **OpenRouter:** Go to [OpenRouter Keys](https://openrouter.ai/keys), create account, click "Create Key"
 
 ---
 
@@ -223,17 +227,25 @@ That's it! Repeat as you add new books.
 
 ---
 
-## Getting an API Key (Optional)
+## Getting an API Key
 
-The app works without an API key using free models, but Gemini is faster and more accurate.
+You need a free API key to use the AI features. Here's how to get one:
 
-### Google Gemini (Free, 1,500 requests/day)
+### Google Gemini (Recommended - 1,500 free requests/day)
 
 1. Go to [aistudio.google.com](https://aistudio.google.com)
 2. Sign in with your Google account
 3. Click "Get API Key" in the left sidebar
 4. Click "Create API Key"
-5. Copy the key and paste it in Settings → AI Setup
+5. Copy the key and paste it in the setup wizard (or Settings → AI Setup)
+
+### OpenRouter (Alternative)
+
+1. Go to [openrouter.ai](https://openrouter.ai)
+2. Create an account
+3. Go to [Keys](https://openrouter.ai/keys)
+4. Click "Create Key"
+5. Copy the key and paste it in the setup wizard (or Settings → AI Setup)
 
 ---
 
