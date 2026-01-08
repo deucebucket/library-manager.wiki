@@ -2,15 +2,15 @@
 
 **Never used GitHub or Docker before? This guide is for you.**
 
-This will get you from "I found this project" to "it's running and organizing my audiobooks" - no prior technical knowledge required.
+From "I found this project" to "my audiobooks are organized" - no prior technical knowledge required.
 
 ---
 
 ## What You're Looking At
 
-You found this project on GitHub. GitHub is just a website where people share code. Think of it like a recipe website, but for software. You don't need to understand the code - you just need to download and run it.
+You found this project on GitHub. GitHub is just a website where people share code - like a recipe website, but for software. You don't need to understand the code, just download and run it.
 
-**Library Manager** is a web app that runs on your computer (or NAS). Once running, you access it through your web browser just like any website.
+**Library Manager** is a web app that runs on your computer (or NAS). Once running, you access it through your browser like any website.
 
 ---
 
@@ -61,55 +61,37 @@ sudo usermod -aG docker $USER
 
 ### Step 2: Create the App Folder
 
-Create a folder where Library Manager will store its settings. This can be anywhere:
+Create a folder where Library Manager will store its settings:
 
 - **Windows:** `C:\docker\library-manager`
-- **Mac/Linux:** `~/docker/library-manager` or `/opt/library-manager`
+- **Mac/Linux:** `~/docker/library-manager`
 - **Synology:** `/volume1/docker/library-manager`
 
 ### Step 3: Run the Container
-
-**Using Command Line:**
-
-```bash
-docker run -d \
-  --name library-manager \
-  --restart unless-stopped \
-  -p 5757:5757 \
-  -v /path/to/your/audiobooks:/audiobooks \
-  -v /path/to/config/folder:/data \
-  ghcr.io/deucebucket/library-manager:latest
-```
-
-**Replace:**
-- `/path/to/your/audiobooks` with where your audiobooks actually are
-- `/path/to/config/folder` with the folder you created in Step 2
 
 **Example (Windows) - run this in PowerShell or Command Prompt:**
 ```
 docker run -d --name library-manager --restart unless-stopped -p 5757:5757 -v "D:\Audiobooks:/audiobooks" -v "C:\docker\library-manager:/data" ghcr.io/deucebucket/library-manager:latest
 ```
 
-> **Windows tip:** Press `Win + X` then click "Terminal" or "PowerShell" to open a command prompt. Paste the command above (right-click to paste), but change `D:\Audiobooks` to your actual audiobook folder path.
+> **Windows tip:** Press `Win + X` then click "Terminal" or "PowerShell". Paste the command (right-click to paste), but change `D:\Audiobooks` to your actual audiobook folder.
 
 **Example (Linux/Mac):**
 ```bash
 docker run -d --name library-manager --restart unless-stopped -p 5757:5757 -v "/mnt/media/audiobooks:/audiobooks" -v "$HOME/docker/library-manager:/data" ghcr.io/deucebucket/library-manager:latest
 ```
 
+**Replace:**
+- `/mnt/media/audiobooks` or `D:\Audiobooks` with where your audiobooks actually are
+- The config folder with the one you created in Step 2
+
 ### Step 4: Open the App
 
-Open your web browser and go to:
-
-**http://localhost:5757**
-
-If you're on a different computer than where Docker is running, replace `localhost` with that computer's IP address (like `http://192.168.1.100:5757`).
+Open your browser and go to: **http://localhost:5757**
 
 ---
 
 ## Option 2: Direct Python Installation
-
-This runs the app directly without Docker. You need Python installed.
 
 ### Step 1: Install Python
 
@@ -158,45 +140,92 @@ On some systems you may need `pip3` instead of `pip`.
 python app.py
 ```
 
-Or on some systems:
-```bash
-python3 app.py
-```
-
-### Step 5: Open the App
-
-Go to **http://localhost:5757** in your browser.
+Then open **http://localhost:5757** in your browser.
 
 ---
 
-## First Time Setup (The Wizard)
+## The Setup Wizard
 
-When you first open Library Manager, you'll see a **Setup Wizard**. This walks you through the basics:
+When you first open Library Manager, you'll see a setup wizard. Here's what each step does:
 
-1. **Welcome** - Just click "Get Started"
+### Step 1: Welcome
 
-2. **Library Path** - Tell it where your audiobooks are
-   - Docker users: Enter `/audiobooks` (this maps to your real folder)
-   - Direct install users: Enter the actual path like `/mnt/audiobooks` or `D:\Audiobooks`
+![Welcome](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-1-welcome.png)
 
-3. **Media Type** - Are you managing audiobooks, ebooks, or both?
-
-4. **AI Provider** - How should it identify your books?
-   - **Free (OpenRouter)** - Works out of the box, may have rate limits
-   - **Google Gemini** - Fast and free, requires a free API key
-   - **Ollama** - Runs AI locally on your computer (advanced)
-
-5. **Safety Settings** - How hands-on do you want to be?
-   - Leave "Auto-fix" OFF if you want to approve every change
-   - Turn it ON if you trust the app to fix obvious mistakes automatically
-
-6. **Review & Start** - Confirm your settings and start scanning!
+Shows the 3-step process: **Scan → Identify → Fix**. Click **"Get Started"**.
 
 ---
 
-## Getting an API Key (Optional but Recommended)
+### Step 2: Library Paths
 
-The app works without an API key using free models, but getting a Gemini key gives you faster, more accurate results.
+![Library Paths](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-2-paths.png)
+
+Tell it where your audiobooks are:
+- **Docker users:** Enter `/audiobooks` (this maps to your real folder from the docker command)
+- **Direct install:** Enter the actual path like `/mnt/audiobooks` or `D:\Audiobooks`
+
+You can add multiple paths if your books are in different places.
+
+---
+
+### Step 3: Media Type
+
+![Media Type](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-3-media.png)
+
+What are you organizing?
+- **Audiobooks Only** - MP3, M4B, audio files (default)
+- **Ebooks Only** - EPUB, PDF, MOBI files
+- **Both** - Manage everything together
+
+---
+
+### Step 4: AI Provider
+
+![AI Provider](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-4-ai.png)
+
+How should it identify your books?
+- **Free Cloud AI** (Recommended) - Works immediately, may have rate limits during busy times
+- **Google Gemini** - Fast and accurate, needs a free API key
+- **Ollama (Local)** - Runs AI on your own computer (advanced)
+
+---
+
+### Step 5: Safety Settings
+
+![Safety Settings](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-5-safety.png)
+
+How hands-on do you want to be?
+- **Auto-Fix Mode** - OFF = you approve every change, ON = auto-fix obvious stuff
+- **Trust the Process** - ON = also fix moderate-confidence matches
+
+**Tip:** Start with both OFF until you trust the results.
+
+---
+
+### Step 6: Review & Start
+
+![Review](https://raw.githubusercontent.com/deucebucket/library-manager/develop/docs/screenshots/wizard-6-review.png)
+
+Confirm your choices and click **"Start Scanning!"**
+
+---
+
+## Using the App
+
+After the wizard, you'll see the Dashboard. Here's the typical workflow:
+
+1. **Library page** → Your scanned books appear here
+2. **Process Queue** → Click this to have AI identify messy folder names
+3. **Pending tab** → Review suggested fixes
+4. **Apply** → Accept fixes you agree with
+
+That's it! Repeat as you add new books.
+
+---
+
+## Getting an API Key (Optional)
+
+The app works without an API key using free models, but Gemini is faster and more accurate.
 
 ### Google Gemini (Free, 1,500 requests/day)
 
@@ -204,7 +233,7 @@ The app works without an API key using free models, but getting a Gemini key giv
 2. Sign in with your Google account
 3. Click "Get API Key" in the left sidebar
 4. Click "Create API Key"
-5. Copy the key and paste it in the wizard
+5. Copy the key and paste it in Settings → AI Setup
 
 ---
 
@@ -215,7 +244,7 @@ The app works without an API key using free models, but getting a Gemini key giv
 docker pull ghcr.io/deucebucket/library-manager:latest
 docker stop library-manager
 docker rm library-manager
-# Then run the docker run command again from Step 3
+# Run the docker run command again from Step 3
 ```
 
 **Direct Python:**
@@ -230,24 +259,18 @@ pip install -r requirements.txt
 
 ## Common Questions
 
-### Where are my settings saved?
+**Where are my settings saved?**
+- Docker: In the `/data` folder you mounted
+- Direct install: In the same folder as the app
 
-- **Docker:** In the `/data` folder you mounted (your config folder)
-- **Direct install:** In the same folder as the app
+**Can I access it from my phone?**
+Yes! Use your computer's IP instead of localhost: `http://192.168.1.xxx:5757`
 
-### Can I access it from my phone?
+**Port 5757 is already in use?**
+Change the port in the docker command: `-p 5758:5757`
 
-Yes! Use your computer's IP address instead of `localhost`. Example: `http://192.168.1.50:5757`
-
-### It says port 5757 is already in use?
-
-Something else is using that port. Either:
-- Stop the other app
-- Or change the port: `-p 5758:5757` in the docker command
-
-### The wizard didn't appear?
-
-The wizard only appears for fresh installs. If you already have settings configured, you'll go straight to the dashboard. Go to **Settings** to change configuration.
+**The wizard didn't appear?**
+It only shows for fresh installs. Go to **Settings** to change configuration.
 
 ---
 
@@ -255,16 +278,3 @@ The wizard only appears for fresh installs. If you already have settings configu
 
 - **Bug reports:** [GitHub Issues](https://github.com/deucebucket/library-manager/issues)
 - **Questions:** [GitHub Discussions](https://github.com/deucebucket/library-manager/discussions)
-
----
-
-## Next Steps
-
-Once the wizard is complete, you'll see the **Library** page with your scanned books. From there:
-
-1. Click **Process Queue** to let the app identify your books
-2. Review the suggested fixes
-3. Apply fixes you agree with
-4. Repeat until your library is organized!
-
-See [[How It Works]] for details on the metadata pipeline.
