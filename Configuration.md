@@ -1,90 +1,67 @@
 # Configuration
 
-All settings are configured through the web UI at **Settings**.
+Configure Library Manager in **Settings**. The current UI groups options into **Library**, **Engine**, **Pipeline**, and **Integrations** tabs. Configuration is persisted as `config.json`, secrets as `secrets.json`, and library state as `library.db` in the selected data directory. Do not commit or share the secrets file.
 
-## Settings Tabs
+## Library and processing
 
-### General Tab
+| Setting | Purpose |
+| --- | --- |
+| Library paths | One or more directories the app may scan and modify. |
+| Naming format/template | Select the built-in format or define a custom path template. |
+| Series grouping | Organize known series as `Author/Series/1 - Title`. |
+| Auto-fix | Automatically apply eligible fixes; disabled by default. |
+| Protect author changes | Require review for drastic author changes. |
+| Trust the Process | Allow the verification chain to auto-verify more drastic changes; use carefully. |
+| Scan interval/batch/rate limit | Control background scans and provider request pacing. The default request limit is 200/hour; Settings allows 10–500/hour. |
+| Ebook management | Opt in to ebook organization and choose merge/separate mode. ISBN extraction is available for supported ebook files. |
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Library Paths | `[]` | Folders to scan (one per line) |
-| Naming Format | `author/title` | Folder structure for renames |
-| Series Grouping | `false` | Enable `Author/Series/# - Title` format |
-| Auto-Fix | `false` | Automatically apply safe fixes |
-| Protect Author Changes | `true` | Require approval for drastic author changes |
-| Scan Interval | `6 hours` | How often to auto-scan |
+## Naming templates
 
-### AI Setup Tab
+Custom templates support fields including:
 
-| Setting | Description |
-|---------|-------------|
-| AI Provider | Gemini (recommended) or OpenRouter |
-| API Key | Your API key from the provider |
-| Model | Which AI model to use |
+`{author}`, `{author_first}`, `{author_last}`, `{author_lf}`, `{author_fl}`, `{title}`, `{series}`, `{series_num}`, `{series_num.pad(N)}`, `{narrator}`, `{year}`, `{edition}`, `{variant}`, `{language}`, `{lang_code}`, `{lang_flag}`, `{asin}`, and `{ripper}`.
 
-### Advanced Tab
+Example:
 
-- Danger Zone (reset database, clear history)
-- Bug report generator
-- Live logs
-
-## Custom Naming Templates
-
-Build your own folder structure using tags:
-
-| Tag | Description | Example |
-|-----|-------------|---------|
-| `{author}` | Author name | Brandon Sanderson |
-| `{title}` | Book title | The Final Empire |
-| `{series}` | Series name | Mistborn |
-| `{series_num}` | Book number | 1 |
-| `{narrator}` | Narrator name | Michael Kramer |
-| `{year}` | Publication year | 2006 |
-| `{edition}` | Edition info | 30th Anniversary |
-| `{variant}` | Format variant | Graphic Audio |
-
-**Example templates:**
-```
-{author}/{title}                           → Brandon Sanderson/The Final Empire/
-{author}/{series}/{series_num} - {title}   → Brandon Sanderson/Mistborn/1 - The Final Empire/
-{author} - {title} ({narrator})            → Brandon Sanderson - The Final Empire (Michael Kramer)/
+```text
+{author}/{series}/{series_num} - {title}
 ```
 
-Missing data is automatically cleaned up - empty tags disappear.
+Missing fields are removed and the path is sanitized before use. A separate standalone template can be supplied for books without series information. Ripper/release tags can be configured when they should be preserved.
 
-## Series Grouping
+## Language and UI
 
-When enabled (or using `{series}` in template), books get organized as:
+The app can preserve a book's original language, prefer the configured language, or add language tags. Tag formats include full names, ISO codes, bracketed codes/names, and flags; positions include before/after title, subfolder, and top-level folder. Series language overrides and multi-language book metadata are managed in Settings.
 
-```
-Author/Series Name/1 - Book Title/
-Author/Series Name/2 - Book Title/
-```
+The interface language and visual theme are independent of book metadata language.
 
-Standalone books stay as `Author/Title/`.
+## AI and metadata providers
 
-## Backup & Restore
+The metadata lookup chain can use Skaldleita/BookDB, Audnexus, OpenLibrary, Google Books, and Hardcover. The audio identification and text verification chains are configurable.
 
-Found in **Settings → Advanced**:
-- **Download backup** - Creates .zip with settings, groups, database
-- **Restore backup** - Upload previous backup
-- Current state backed up before restore (just in case)
+AI choices are:
 
-## Rate Limits
+- Gemini
+- OpenRouter
+- Ollama
+- llama.cpp or another OpenAI-compatible server
 
-| Provider | Free Tier |
-|----------|-----------|
-| Gemini | 14,400 calls/day |
-| OpenRouter | Varies by model |
+Gemini/OpenRouter and any provider that requires credentials use secrets stored server-side. Ollama and compatible local servers can run without a key. Model lists are loaded from provider endpoints when available; a model ID can also be entered manually. In Docker, `localhost` in a provider URL means the container, not the host.
 
-The app defaults to 2000 calls/hour to stay well under limits.
+## Watch folder
 
-## Config Files
+Watch mode monitors a separate folder and can move organized items to the configured output folder (or the first library path). It can optionally use hard links, but hard links require the source and destination to be on the same filesystem. Configure an age delay so files are not processed while still downloading.
 
-Settings are stored in:
-- `config.json` - General settings
-- `secrets.json` - API keys (gitignored)
-- `library.db` - Database
+## Metadata embedding
 
-For Docker, these are stored in the `/data` volume.
+When enabled, verified metadata is written to supported audio tags (MP3, M4B/M4A/AAC, FLAC/Ogg/Opus, and WMA). Managed fields can be overwritten according to Settings. The default sidecar backup is `.library-manager.tags.json` in each book folder.
+
+## Hooks and extensions
+
+Post-processing hooks can run a command or webhook after a successful rename. Custom HTTP layers are configured in the Plugins/Integrations area. Drop-in Python plugins are installed under `/data/plugins` in Docker (or the configured plugin directory for direct installs); see the repository's `examples/plugins/README.md` for the manifest and API.
+
+## Backups and recovery
+
+**Settings → Pipeline → Backup & Restore** can download a ZIP containing available configuration/database files and restore a ZIP. Before restore, the app creates a timestamped pre-restore backup. Restart after restoring.
+
+Apply-fix operations are recorded in history and can be undone. The upcoming beta.161 #300 work in [PR #301](https://github.com/deucebucket/library-manager/pull/301) additionally records source, destination, and rollback inventories with SHA-256 file hashes in `file_operations` and `file_operation_inventory`; the History page exposes a receipt badge and inventory modal for operations that have a receipt. This behavior remains under review until that PR merges and is released.

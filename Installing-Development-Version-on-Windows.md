@@ -1,99 +1,54 @@
-# Installing Development Version on Windows
+# Installing the Development Version on Windows
 
-This guide helps you install the **development (beta) version** of Library Manager on Windows. The develop branch contains the latest fixes and features before they're released to the main branch.
+The `develop` branch contains unreleased changes. Use it for testing or contributing, not for an unattended production library.
 
 ## Prerequisites
 
-1. **Git** - [Download Git for Windows](https://git-scm.com/download/win)
-2. **Python 3.10+** - [Download Python](https://www.python.org/downloads/) (check "Add to PATH" during install)
+- [Git for Windows](https://git-scm.com/download/win)
+- [Python 3.9 or newer](https://www.python.org/downloads/) (select **Add Python to PATH**)
 
-## Installation Steps
+## Install
 
-### 1. Clone the Repository
+In PowerShell:
 
-Open Command Prompt or PowerShell and run:
-
-```cmd
+```powershell
 git clone https://github.com/deucebucket/library-manager.git
 cd library-manager
-```
-
-### 2. Switch to Development Branch
-
-```cmd
-git checkout develop
-```
-
-### 3. Create Virtual Environment (Recommended)
-
-```cmd
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 4. Install Dependencies
-
-```cmd
-pip install -r requirements.txt
-```
-
-### 5. Run Library Manager
-
-```cmd
+git switch develop
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open your browser to **http://localhost:5757**
+Browse to `http://localhost:5757`.
 
-## Staying Updated
+At this audit, `develop` reports `0.9.0-beta.160`. The `0.9.0-beta.161` apply-fix inventory/rollback design is still under review in [PR #301](https://github.com/deucebucket/library-manager/pull/301), so a normal `develop` checkout does not include it yet. Check the current release notes after updating rather than relying on this snapshot.
 
-To get the latest development changes:
+## Update the checkout
 
-```cmd
-cd library-manager
-git pull origin develop
+```powershell
+git switch develop
+git pull --ff-only origin develop
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-If you have a virtual environment, make sure it's activated first:
-```cmd
-venv\Scripts\activate
-git pull origin develop
-pip install -r requirements.txt
+Stop the old process before restarting. Keep the data directory and audiobook paths backed up.
+
+## Switch to stable
+
+```powershell
+git switch main
+git pull --ff-only origin main
 ```
 
-## Switching Between Versions
+Use a tagged release when you need a pinned version.
 
-**To switch to stable (main):**
-```cmd
-git checkout main
-git pull origin main
-```
+## Common Windows problems
 
-**To switch back to development:**
-```cmd
-git checkout develop
-git pull origin develop
-```
-
-## Troubleshooting
-
-### "python is not recognized"
-- Reinstall Python and check "Add Python to PATH"
-- Or use the full path: `C:\Users\YourName\AppData\Local\Programs\Python\Python312\python.exe`
-
-### "git is not recognized"  
-- Restart your terminal after installing Git
-- Or add Git to your PATH manually
-
-### Port 5757 already in use
-- Another app is using the port
-- Kill it with Task Manager, or change the port in `app.py`
-
-### Dependencies fail to install
-- Try upgrading pip first: `python -m pip install --upgrade pip`
-- If a specific package fails, install it manually
-
-## Getting Help
-
-- [GitHub Issues](https://github.com/deucebucket/library-manager/issues) - Report bugs or ask questions
-- Development discussion happens in issue threads
+- **Python/Git not recognized:** reopen PowerShell after installation or use the full executable path.
+- **Execution policy blocks activation:** run the venv's Python directly (`.\.venv\Scripts\python.exe app.py`) or use an approved local execution-policy setting.
+- **Port 5757 is busy:** stop the conflicting process or set a different host/container port when using Docker.
+- **Access denied:** grant the Windows account running the app read/write access to the audiobook and data directories.

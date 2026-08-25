@@ -1,57 +1,39 @@
 # Library Manager Wiki
 
-**Smart Audiobook Library Organizer with Multi-Source Metadata & AI Verification**
+**Smart audiobook library organizer with multi-source metadata and AI verification.**
 
-Welcome! This wiki contains detailed documentation for Library Manager.
+Library Manager is a local web app for scanning audiobook (and optionally ebook) libraries, identifying incomplete or misleading metadata, and proposing safe path changes.
 
-## New Here?
+## Start here
 
-**[[Complete Beginner's Guide]]** - Start here if you've never used GitHub or Docker before. Step-by-step instructions from download to running app.
+- [[Complete Beginner's Guide|Complete-Beginners-Guide]] — beginner-friendly Docker or Python setup
+- [[Installation]] — concise installation and first-run checklist
+- [[Installing the Development Version on Windows|Installing-Development-Version-on-Windows]] — Windows test/contributor setup for `develop`
+- [[Docker Setup]] — Docker, Unraid, Synology, Dockge, and Portainer
+- [[Configuration]] — settings, naming templates, providers, and backups
+- [[How It Works]] — scan, identify, review, and apply flow
+- [[Troubleshooting]] — path, permissions, provider, and recovery problems
+- [[FAQ]] — common questions
+- [[Release and PR Workflow]] — the documentation and verification checklist for changes
 
-## Quick Links
+## What it does
 
-- [[Installation]] - Get up and running (for technical users)
-- [[Docker Setup]] - Docker/UnRaid/Synology guide
-- [[Configuration]] - All settings explained
-- [[How It Works]] - Understanding the metadata pipeline
-- [[Troubleshooting]] - Common issues and fixes
-- [[FAQ]] - Frequently asked questions
+- Scans configured library paths and identifies messy folder/file names.
+- Uses Skaldleita/BookDB, Audnexus, OpenLibrary, Google Books, and Hardcover for metadata lookups.
+- Uses a configurable AI chain: Gemini, OpenRouter, Ollama, or a llama.cpp/OpenAI-compatible server.
+- Supports series grouping, custom naming templates, narrator/version preservation, multilingual naming, optional ebook management, and optional audio metadata embedding.
+- Lets users review queue suggestions, apply an individual fix or batch, inspect history, and undo completed moves.
+- Includes watch-folder processing, post-processing hooks, custom HTTP layers, and drop-in Python plugins.
 
-## What Is This?
+## Safe changes
 
-Library Manager automatically fixes messy audiobook folder names using real book databases + AI verification.
+The app validates paths against configured roots, rejects unsafe or conflicting destinations, records history, and supports undo. The upcoming beta.161 work in [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds the #300 apply-fix handoff design: a pre-move inventory with SHA-256 file hashes, destination verification, durable operation records, startup rollback/recovery for interrupted operations, and a History-page receipt viewer. It is under review and is not an absolute guarantee against hardware or filesystem failure.
 
-**Before:**
-```
-├── Shards of Earth/Adrian Tchaikovsky/     # Swapped!
-├── Boyett/The Hollow Man/                   # Missing first name
-├── The Expanse 2019/Leviathan Wakes/       # Year in wrong place
-└── Unknown/Mistborn Book 1/                 # No author
-```
+![History transfer receipts](images/transfer-receipts-history.png)
 
-**After:**
-```
-├── Adrian Tchaikovsky/Shards of Earth/
-├── Steven Boyett/The Hollow Man/
-├── James S.A. Corey/Leviathan Wakes/
-└── Brandon Sanderson/Mistborn/1 - The Final Empire/
-```
+## Getting help
 
-## Features
+- [GitHub Issues](https://github.com/deucebucket/library-manager/issues) — reproducible bugs
+- [GitHub Discussions](https://github.com/deucebucket/library-manager/discussions) — questions and ideas
 
-- **50M+ book database** - Search titles, authors, series, years
-- **Multi-source metadata** - Audnexus, OpenLibrary, Google Books, Hardcover
-- **AI verification** - Gemini or OpenRouter
-- **Series grouping** - Audiobookshelf-compatible
-- **Custom naming templates** - Build your own folder structure
-- **Manual book matching** - Search database when auto-match fails
-- **Smart filename cleaning** - Handles YouTube rips and messy downloads
-- **Metadata completeness** - See which books need more data
-- **Version-aware** - Different narrators/editions get separate folders
-- **Backup & restore** - Protect your configuration
-- **Undo any fix** - Safe and reversible
-
-## Getting Help
-
-- [GitHub Issues](https://github.com/deucebucket/library-manager/issues) - Bug reports
-- [GitHub Discussions](https://github.com/deucebucket/library-manager/discussions) - Questions & ideas
+_Wiki verification baseline: 2026-08-25. Check the release notes and repository before relying on beta-only behavior._

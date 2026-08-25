@@ -2,98 +2,68 @@
 
 ## General
 
-### Is this free?
+### Is it free?
 
-Yes! The app is free and open source. You just need an API key:
-- **Gemini** - Free, 14,400 calls/day
-- **OpenRouter** - Free tier available
+The app is open source. Hosted providers may require their own API credentials or quotas. Ollama and reachable OpenAI-compatible local servers can run without a hosted AI key.
 
 ### Does it work with Audiobookshelf?
 
-Yes! Enable **Series Grouping** in Settings for Audiobookshelf-compatible folder structure:
-```
-Author/Series/1 - Book Title/
-```
+Yes. Enable series grouping to produce the familiar `Author/Series/1 - Title` structure. Verify the naming template against your existing Audiobookshelf library before applying a large batch.
 
-### Will it mess up my library?
+### Does it move files or only rename folders?
 
-The app is designed to be safe:
-- Drastic changes require manual approval
-- Every fix can be undone
-- Garbage matches are automatically rejected
-- You can review everything before applying
+It can move an entire book folder or a loose media file into a generated destination. The database path is updated to the containing book folder. It does not merge a non-empty destination folder; that is treated as a possible different version/narrator and is blocked.
 
-### Does it move files or just rename folders?
+### Can I undo a fix?
 
-Just renames folders. Files inside stay exactly where they are - only the folder path changes.
+Yes. History records the original and new paths, and the History page provides Undo when both sides pass path-safety checks. Ambiguous states are blocked for manual investigation.
 
-## Technical
+### Can it guarantee that nothing is ever lost?
 
-### What APIs does it use?
+No software can guarantee against hardware failure or outside changes. The beta.161 #300 apply-fix design improves this boundary: it records a pre-move inventory with SHA-256 file hashes, verifies the complete destination inventory, records a verified rollback or a manual-recovery state, and exposes the receipt from History. A receipt is evidence of the handoff, not a replacement for filesystem and hardware backups.
 
-1. Audnexus (Audible data)
-2. OpenLibrary (Internet Archive)
-3. Google Books
-4. Hardcover
+## Metadata and AI
 
-### Why Gemini over GPT-4?
+### Which metadata sources are used?
 
-Gemini offers 14,400 free API calls per day, which is plenty for most libraries. GPT-4 would cost money for this volume.
+Skaldleita/BookDB, Audnexus, OpenLibrary, Google Books, and Hardcover can contribute metadata. Candidate validation filters garbage, mismatched authors, placeholders, and third-party summary/derivative matches.
 
-### Can I use a local LLM?
+### Which AI providers are supported?
 
-Not yet, but Ollama support is on the roadmap.
+Gemini, OpenRouter, Ollama, and llama.cpp/OpenAI-compatible servers. Provider chains and model IDs are configured in Settings. Local endpoints must be reachable from the app process; in Docker, `localhost` points to the container.
 
-### How does it know what's correct?
+### Can I use it without an AI key?
 
-It cross-references multiple book databases, then uses AI to verify the best match. If there's uncertainty, it asks for human review.
+You can use local AI endpoints without a hosted key, subject to their own setup. Metadata services may have separate credential requirements.
 
-## Docker
-
-### Do I need Docker?
-
-No, you can run directly with Python. Docker is just convenient for some setups (UnRaid, Synology, etc.)
-
-### Why can't I access my files in Docker?
-
-Docker containers are isolated. You must mount your audiobook folder in docker-compose.yml:
-```yaml
-volumes:
-  - /your/path:/audiobooks
-```
-
-See [[Docker Setup]] for details.
-
-## Features
+## Library behavior
 
 ### Can it handle multiple libraries?
 
-Yes! Add multiple paths in Settings (one per line), or mount multiple volumes in Docker.
+Yes. Add multiple configured paths, or mount multiple container paths in Docker. Every path the app can modify must be inside a configured root.
 
 ### Does it preserve narrator versions?
 
-Yes! Different narrators get their own folders: `Book Title {Ray Porter}/` vs `Book Title {Jim Dale}/`
+Narrator/version hints are included in matching and naming. A non-empty destination is never merged automatically.
 
-### What about ebooks mixed with audiobooks?
+### What about ebooks?
 
-The app detects ebook files and flags them but won't move them. You'll see a note in the issues.
+Ebook management is optional. Enable it in Settings; supported ebook formats can be validated and ISBN metadata can be used for lookup.
 
-### Can I exclude certain folders?
+### Can I exclude folders?
 
-Folders like `metadata/`, `tmp/`, `cache/` are automatically skipped. For custom exclusions, you'd need to move them outside your library path for now.
+Known system/temporary/cache folders and collection structures are skipped by the scanner. Keep other content outside configured library roots when it must never be touched.
 
-### What about YouTube rips with no metadata?
+### Can I embed metadata in audio files?
 
-The app cleans up messy filenames automatically - strips "Audiobook", "Full Audiobook", "Complete", "Unabridged", years, quality markers, etc. Then searches based on the cleaned title.
+Yes, as an opt-in setting. Supported formats and backup-sidecar behavior are documented in [[Configuration]].
 
-### Can I search by author or series?
+## Docker
 
-Yes! The search covers titles, authors, series names, and years. Type "jordan" to find Robert Jordan, "2023" for books from that year, etc.
+### Why can't the app see my files?
 
-### How do I know if a book has complete metadata?
+The host path must be mounted into the container, and Settings must use the container-side path. See [[Docker Setup]].
 
-Search results show a completeness percentage (0-100%). Hover to see which fields are missing. Green = complete, red = needs work.
+### What port does it use?
 
-### Can I manually match a book?
-
-Yes! Click the edit (pencil) button on any queue item to search the 50M+ book database manually and select the correct match.
+Container port `5757`. You can publish a different host port, such as `5758:5757`.

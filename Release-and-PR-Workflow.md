@@ -1,0 +1,30 @@
+# Release and PR Workflow
+
+Documentation is part of every user-visible change. A pull request is not ready until the code, UI behavior, tests, release notes, and wiki agree.
+
+## Required change flow
+
+1. Read the current `AGENTS.md`, issue, existing docs, and affected code/templates before changing behavior.
+2. Implement the change with tests for the risky path. File operations require apply, undo, path-safety, failure, and interrupted-operation coverage as applicable.
+3. Run focused tests, `ruff check .`, and the naming check. Run the local integration suite for workflow changes; use the actual browser UI for UI workflows.
+4. Verify the Docker build and any packaging files touched by the change.
+5. Update `CHANGELOG.md`, `README.md`, `config.example.json`, and docs when behavior/configuration/version changes require it. Keep `APP_VERSION` and public version references synchronized.
+6. Audit the wiki against the final branch, not the issue description: remove claims for removed features, correct paths/ports/defaults/provider names, add the user-facing behavior, and preserve useful history and navigation.
+7. Re-run documentation verification. Every command, route, setting, provider, default, screenshot, and safety claim in the changed docs must have a source in code, templates, packaging, tests, or an explicit release note.
+8. Add or refresh screenshots when UI layout or workflow changes. Do not reuse a screenshot that shows an old tab layout, provider list, port, version, or flow.
+9. In the PR description, include the documentation files reviewed, tests and browser flows run, screenshots (when applicable), migration/rollback notes, and any intentionally omitted uncertain claim.
+
+## Wiki update checklist
+
+- Home navigation reaches every maintained page.
+- Installation commands match `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`, and the supported Python version.
+- Configuration tables match `DEFAULT_CONFIG`, the current Library/Engine/Pipeline/Integrations Settings tabs, and secrets handling.
+- Pipeline/provider descriptions match the current provider chains and pipeline order.
+- File-operation claims distinguish history/undo from the beta.161 receipt/inventory design; never promise an absolute no-loss guarantee.
+- Troubleshooting advice does not recommend unsafe broad permission changes or destructive cleanup.
+- Screenshots are labeled or refreshed when they are branch/version-specific.
+- The final verification date and branch/release scope are clear.
+
+## Release handoff
+
+Before merging, a maintainer should verify the deployed version and confirm that documentation links, issue references, and screenshots work in the published branch. Keep the issue open until production behavior and documentation wrap-up have been confirmed.

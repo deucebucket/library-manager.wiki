@@ -1,93 +1,53 @@
 # Troubleshooting
 
-## Common Issues
+## The app cannot find a library path
 
-### "Path doesn't exist" (Docker)
+Check that the path exists from the same environment as Library Manager. In Docker, inspect the volume mount and use its container-side path (for example `/audiobooks`) in Settings. A host path entered inside the container will fail.
 
-**Cause:** You entered your host path in Settings instead of the container path.
+## Permission denied
 
-**Fix:**
-1. Check your docker-compose.yml volume mount: `- /host/path:/audiobooks`
-2. In Settings, use `/audiobooks` (the right side of the `:`)
+The process must read the library and write the destination, history database, and data directory. For Docker, check host ownership and, on NAS deployments, set matching `PUID`/`PGID`. Avoid broad recursive permission changes; change ownership/permissions only on the intended application and library directories.
 
-### Wrong author detected
+## A proposed author/title is wrong
 
-**Fix:**
-1. Go to **Pending** or **History**
-2. Find the incorrect suggestion
-3. Click **✗ Reject** to delete it
-4. Book will be marked as "verified OK"
+Leave it pending or reject it from the queue. Do not apply uncertain changes. Adjust language/provider/safety settings, edit the book manually, or rescan after correcting the source folder.
 
-### Want to undo a fix
+## An apply operation is blocked
 
-**Fix:**
-1. Go to **History**
-2. Find the change
-3. Click **↩ Undo**
-4. Folder renames back to original
+Common reasons include an existing non-empty destination, a destination assigned to another book, a path outside configured roots, or a missing source. Inspect the error in History and correct the path or destination before retrying. The app deliberately does not merge non-empty folders or overwrite ambiguous data.
 
-### Error entry for file that doesn't exist
+## An interrupted apply or rollback is reported
 
-**Fix:**
-1. Go to **History**
-2. Find the error entry
-3. Click **🗑 Dismiss**
+On builds containing the beta.161 work currently proposed in [PR #301](https://github.com/deucebucket/library-manager/pull/301), restart recovery checks interrupted `applying` operations and their source/destination/rollback inventories. If the complete inventory can be restored, the item returns to pending; otherwise it is marked for manual recovery. The History page exposes receipts for operations that created them. Do not delete either side until the paths and inventory records have been inspected; use the SQLite backup and logs when a detailed audit is needed.
 
-### Series not detected
+## Want to undo a fix
 
-1. Make sure **Series Grouping** is enabled in Settings
-2. The title pattern must be recognizable
-3. Try a deep rescan - Dashboard → Deep Re-scan
+Open **History**, select **Undo**, and check the result. Undo is blocked if both source and destination exist or either path leaves a configured root. Resolve that ambiguity manually rather than overwriting a side.
 
-### Rate limit reached
+## A series is not detected
 
-The app has a self-imposed rate limit to avoid hitting API limits. Wait an hour or adjust the limit in Settings → Advanced.
+Enable series grouping, confirm the title/series metadata, and run a deep rescan. A custom template must include the series fields you want to use.
 
-### Database locked errors
+## Provider errors or rate limits
 
-Usually happens when multiple operations run simultaneously. The app handles this automatically with timeouts. If persistent, restart the app.
+Check the selected provider, model ID, endpoint reachability, and credentials in Settings. The request limiter defaults to 200 requests/hour and can be adjusted between 10 and 500. Wait for provider backoff/circuit-breaker recovery before repeatedly retrying a batch.
 
-### Books being skipped
+## Database locked or worker appears stuck
 
-Some folders are intentionally skipped:
-- **System folders** (`metadata/`, `tmp/`, `cache/`)
-- **Series folders** (folders containing multiple book subfolders)
-- **Complete collections** (`Complete Series`, `Box Set`, etc.)
+Stop overlapping scans/process requests and allow the current worker to finish. Restart the app if the lock persists, then inspect logs for the first error. Keep only one active worker per data directory.
 
-### Permission denied
+## Watch-folder items are not moving
 
-**Docker:** Make sure the container can read/write your audiobook folder.
+Check that watch mode, source/output paths, and permissions are configured. Files younger than the configured minimum age are intentionally deferred. Hard links require the watch and output filesystems to match; when they do not, the app fails without deleting the source.
 
-**Linux:** Check folder permissions:
+## Logs and bug reports
+
+Direct installs log to the application log. Docker users can run:
+
 ```bash
-chmod -R 755 /path/to/audiobooks
+docker compose logs -f library-manager
 ```
 
-## Getting More Help
+Settings can generate a bug report containing version, sanitized configuration, recent errors, and system information. Do not post API keys, secrets, database files, or complete library paths publicly.
 
-### Check Logs
-
-**Direct install:**
-```bash
-tail -f app.log
-```
-
-**Docker:**
-```bash
-docker logs library-manager
-```
-
-### Bug Reports
-
-Go to **Settings** → **Advanced** → **Generate Bug Report**
-
-This creates a report with:
-- App version
-- Configuration (no secrets)
-- Recent errors
-- System info
-
-### Still Stuck?
-
-- [GitHub Issues](https://github.com/deucebucket/library-manager/issues)
-- [GitHub Discussions](https://github.com/deucebucket/library-manager/discussions)
+For unresolved problems, open a [GitHub Issue](https://github.com/deucebucket/library-manager/issues) with the app version, reproduction steps, relevant sanitized logs, and whether the install is Docker or Python.

@@ -1,126 +1,76 @@
 # Docker Setup
 
-Complete guide for running Library Manager in Docker.
-
-## Quick Start
+## Quick start
 
 ```bash
 git clone https://github.com/deucebucket/library-manager.git
 cd library-manager
-
-# Edit docker-compose.yml - change the audiobook path
-docker-compose up -d
 ```
 
-## Understanding Volume Mounts
+Edit the required audiobook mount in `docker-compose.yml`, then run:
 
-**This is the most important concept.**
+```bash
+docker compose up -d
+```
 
-Docker containers are isolated. They can't see your files unless you mount them:
+The published image is `ghcr.io/deucebucket/library-manager:latest`; the compose file can also be changed to build locally. Open `http://your-server-ip:5757`.
+
+## Volume mounts
+
+Docker only exposes mounted paths to the container. The left side is the host path; the right side is the path to enter in Library Manager Settings.
 
 ```yaml
 volumes:
-  # HOST_PATH:CONTAINER_PATH
-  - /your/audiobooks:/audiobooks
-```
-
-| Path Type | Example | Where to Use |
-|-----------|---------|--------------|
-| Host path | `/mnt/user/media/audiobooks` | docker-compose.yml (left of `:`) |
-| Container path | `/audiobooks` | Settings page in web UI |
-
-**The Settings page cannot access paths that aren't mounted!**
-
-## Platform Examples
-
-### UnRaid
-
-```yaml
-volumes:
-  - /mnt/user/media/audiobooks:/audiobooks
-  - /mnt/user/appdata/library-manager:/data
-```
-
-### Synology
-
-```yaml
-volumes:
-  - /volume1/media/audiobooks:/audiobooks
-  - /volume1/docker/library-manager:/data
-```
-
-### Standard Linux
-
-```yaml
-volumes:
-  - /home/user/audiobooks:/audiobooks
+  - /host/path/audiobooks:/audiobooks
   - ./data:/data
 ```
 
-## Full docker-compose.yml
+Use `/audiobooks` in Settings, not `/host/path/audiobooks`. Persist `/data` so `config.json`, `secrets.json`, and `library.db` survive container replacement.
 
-```yaml
-version: "3.8"
-
-services:
-  library-manager:
-    build: .
-    container_name: library-manager
-    restart: unless-stopped
-    ports:
-      - "5060:5060"
-    volumes:
-      # ⚠️ CHANGE THIS to your audiobook path
-      - /path/to/audiobooks:/audiobooks
-      - ./data:/data
-    environment:
-      - TZ=America/Chicago
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5060/"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-```
-
-## Multiple Libraries
+Multiple libraries can be mounted separately:
 
 ```yaml
 volumes:
   - /disk1/audiobooks:/audiobooks
-  - /disk2/more-books:/library2
+  - /disk2/more-audiobooks:/library2
   - ./data:/data
 ```
 
-Then in Settings, add both paths:
+Then add `/audiobooks` and `/library2` as library paths.
+
+## NAS examples
+
+```yaml
+# Unraid
+- /mnt/user/media/audiobooks:/audiobooks
+- /mnt/user/appdata/library-manager:/data
+
+# Synology
+- /volume1/media/audiobooks:/audiobooks
+- /volume1/docker/library-manager:/data
 ```
-/audiobooks
-/library2
-```
 
-## Dockge Setup
+The same host-to-container rule applies to Linux, Windows Docker Desktop, and macOS. Docker Desktop must be allowed to share the host drive.
 
-1. Click **+ Compose**
-2. Name: `library-manager`
-3. Paste the compose content above
-4. Edit the volume path
-5. Click **Deploy**
+## Permissions and user IDs
 
-## Portainer Setup
+The image supports optional `PUID` and `PGID` environment variables for NAS deployments. Set them to the owner of the mounted directories when the container should not run as root. The process needs read/write access to both the library and `/data`.
 
-1. Go to **Stacks** → **Add Stack**
-2. Name: `library-manager`
-3. Paste compose content or use Repository URL
-4. Deploy
+## Port and health check
 
-## Troubleshooting
+The application listens on container port `5757`. To publish another host port, change only the left side, for example `5758:5757`, and browse to `http://localhost:5758`. The compose file health check requests the application on port 5757.
 
-### "Path doesn't exist"
-You entered a host path in Settings instead of the container path. Use `/audiobooks` (or whatever you mapped it to).
+## Dockge or Portainer
 
-### Permission denied
-Container can't read/write your files. Check folder permissions on the host.
+Use the repository's `docker-compose.yml` as the stack definition, edit the host mounts and timezone, then deploy. Do not paste a compose example with port 5060; that is not the current application port.
 
-### Container won't start
+## Useful commands
+
 ```bash
-docker logs library-manager
+docker compose ps
+docker compose logs -f library-manager
+docker compose pull
+docker compose up -d
 ```
+
+If the container cannot see a path, inspect the volume mount first. If it cannot write, fix host ownership/permissions or set matching `PUID`/`PGID`.

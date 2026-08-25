@@ -1,77 +1,52 @@
 # Installation
 
-## Quick Start (Python)
+Library Manager runs as a Docker container or directly from Python. Docker is usually easiest for a server or NAS; Python is useful for local development.
+
+## Docker (recommended)
+
+Use the maintained compose file:
 
 ```bash
-# Clone the repo
 git clone https://github.com/deucebucket/library-manager.git
 cd library-manager
+# Edit docker-compose.yml and replace the host audiobook path.
+docker compose up -d
+```
 
-# Install dependencies
-pip install -r requirements.txt
+Open `http://localhost:5757`. The host directory must be mounted into the container; use the right-hand container path (normally `/audiobooks`) in Library Manager Settings. See [[Docker Setup]].
 
-# Run
+## Python
+
+Python 3.9 or newer is recommended (the current Docker image uses Python 3.11).
+
+```bash
+git clone https://github.com/deucebucket/library-manager.git
+cd library-manager
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open **http://localhost:5757** in your browser.
+Open `http://localhost:5757`.
 
-## Docker
+## First run
 
-See [[Docker Setup]] for complete Docker instructions including UnRaid, Synology, and Portainer.
+1. Complete the setup wizard.
+2. Add one or more library paths visible to the process.
+3. Choose an AI provider and configure its model/endpoint. Gemini and OpenRouter need provider credentials; Ollama and other OpenAI-compatible servers can be self-hosted.
+4. Review the safety settings. Keep automatic fixing disabled until you have reviewed suggestions.
+5. Scan the library, review the queue, then apply selected fixes.
 
-```bash
-git clone https://github.com/deucebucket/library-manager.git
-cd library-manager
+Settings and the SQLite database are stored in the data directory. Docker users should persist `/data`; direct installs use the app data directory selected by the configuration module.
 
-# Edit docker-compose.yml with your audiobook path
-docker-compose up -d
-```
+## Stable and development versions
 
-## Requirements
+Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.161 is currently under review in [PR #301](https://github.com/deucebucket/library-manager/pull/301); do not treat it as released until it merges and a release is published.
 
-- Python 3.8+ (for direct install)
-- Docker (for containerized install)
-- API key from either:
-  - [Google AI Studio](https://aistudio.google.com) (Gemini - recommended, 14,400 free calls/day)
-  - [OpenRouter](https://openrouter.ai) (multiple models available)
+## Running as a service
 
-## First Run
-
-1. Open http://localhost:5757
-2. Go to **Settings**
-3. Add your **library path** (e.g., `/mnt/audiobooks`)
-4. Add your **API key**
-5. Click **Save Settings**
-6. Go to **Dashboard** → **Scan Library**
-
-## Running as a Service
-
-### Systemd (Linux)
-
-```bash
-sudo tee /etc/systemd/system/library-manager.service << 'EOF'
-[Unit]
-Description=Library Manager - Audiobook Organizer
-After=network.target
-
-[Service]
-Type=simple
-User=yourusername
-WorkingDirectory=/path/to/library-manager
-ExecStart=/usr/bin/python3 app.py
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo systemctl enable --now library-manager
-```
-
-### Check Status
-
-```bash
-sudo systemctl status library-manager
-```
+For Linux, run the Python command under a dedicated service account with a working directory containing the checkout. Ensure that account can read and write the configured library and data paths. Docker users should use `restart: unless-stopped` in compose.
