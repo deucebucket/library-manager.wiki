@@ -45,8 +45,16 @@ Settings and the SQLite database are stored in the data directory. Docker users 
 
 ## Stable and development versions
 
-Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.161 entered `develop` through merged [PR #301](https://github.com/deucebucket/library-manager/pull/301); do not treat it as released until a release is published.
+Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.163 entered `develop` through merged [PR #304](https://github.com/deucebucket/library-manager/pull/304); do not treat it as released until a release is published.
 
 ## Running as a service
 
 For Linux, run the Python command under a dedicated service account with a working directory containing the checkout. Ensure that account can read and write the configured library and data paths. Docker users should use `restart: unless-stopped` in compose.
+
+Direct systemd installs should also install the checked-in
+`systemd/library-manager-memory.conf` as
+`/etc/systemd/system/library-manager.service.d/20-memory.conf`, then run
+`sudo systemctl daemon-reload` and restart the service. It sets a 2G reclaim
+threshold, a 4G cgroup hard limit, and a 1G swap ceiling. Beta.163 also bounds
+each production ffmpeg command to a 2 GiB POSIX address space and audio-only
+streams. Raise these defaults only after measuring a workload that needs it.

@@ -27,6 +27,8 @@ Library Manager is a local web app for scanning audiobook (and optionally ebook)
 
 [PR #302](https://github.com/deucebucket/library-manager/pull/302) merged an opt-in verified pre-sort into `develop`: multi-book splits, multipart sibling-folder merges, safe single-wrapper flattening, complete SHA-256 handoff inventories, verified rollback/startup recovery, and a dedicated review UI. This is beta.162 development behavior and is not yet in a published release.
 
+[PR #304](https://github.com/deucebucket/library-manager/pull/304) merged beta.163 ffmpeg and service-level memory containment into `develop`. Production audio probes now select audio-only streams and run behind bounded allocation, thread, process-address-space, cgroup-memory, and swap limits.
+
 ![Verified pre-sort review](images/presort-review.png)
 
 ## Safe changes
