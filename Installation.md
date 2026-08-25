@@ -45,7 +45,7 @@ Settings and the SQLite database are stored in the data directory. Docker users 
 
 ## Stable and development versions
 
-Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.161 is currently under review in [PR #301](https://github.com/deucebucket/library-manager/pull/301); do not treat it as released until it merges and a release is published.
+Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.161 entered `develop` through merged [PR #301](https://github.com/deucebucket/library-manager/pull/301); do not treat it as released until a release is published.
 
 ## Running as a service
 

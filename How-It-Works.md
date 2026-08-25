@@ -28,9 +28,9 @@ Results are compared with the current title, author hints, language preference, 
 
 After a suggestion is approved, the app builds a sanitized destination inside a configured library/watch root. It can move a complete folder or a loose media file into a generated book folder. The database path, history, and queue are updated as part of the apply operation; metadata embedding and post-processing hooks run as separate optional work after a successful apply.
 
-## Apply-fix handoff receipts (upcoming beta.161)
+## Apply-fix handoff receipts (beta.161 on `develop`)
 
-[PR #301](https://github.com/deucebucket/library-manager/pull/301) contains the #300 safety design for apply-fix moves; it remains under review until merged and released:
+Merged [PR #301](https://github.com/deucebucket/library-manager/pull/301) added the #300 safety design to `develop`; it remains unreleased:
 
 1. Preflight rejects unsafe roots, existing file collisions, and known database path collisions.
 2. Before changing the filesystem, the app stores a durable operation row and a complete source inventory.
@@ -39,7 +39,7 @@ After a suggestion is approved, the app builds a sanitized destination inside a 
 5. If the database commit or verification fails, the filesystem move is compensated without overwriting either side; the original inventory is checked again.
 6. Startup recovery looks for interrupted `applying` operations and either rolls them back and verifies them or marks them for manual recovery.
 
-The proposed beta.161 implementation stores this receipt data in SQLite and exposes it from History through a receipt badge and inventory modal. A verified receipt substantially improves auditability; it cannot protect against a failing disk, permissions changed outside the app, or an operator manually altering files during a move.
+The beta.161 implementation stores this receipt data in SQLite and exposes it from History through a receipt badge and inventory modal. A verified receipt substantially improves auditability; it cannot protect against a failing disk, permissions changed outside the app, or an operator manually altering files during a move.
 
 ![History transfer receipts](images/transfer-receipts-history.png)
 ![Committed transfer receipt](images/transfer-receipt-committed.png)

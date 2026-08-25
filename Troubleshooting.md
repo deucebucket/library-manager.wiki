@@ -18,7 +18,7 @@ Common reasons include an existing non-empty destination, a destination assigned
 
 ## An interrupted apply or rollback is reported
 
-On builds containing the beta.161 work currently proposed in [PR #301](https://github.com/deucebucket/library-manager/pull/301), restart recovery checks interrupted `applying` operations and their source/destination/rollback inventories. If the complete inventory can be restored, the item returns to pending; otherwise it is marked for manual recovery. The History page exposes receipts for operations that created them. Do not delete either side until the paths and inventory records have been inspected; use the SQLite backup and logs when a detailed audit is needed.
+On `develop` builds at beta.161 or newer, restart recovery checks interrupted `applying` operations and their source/destination/rollback inventories. If the complete inventory can be restored, the item returns to pending; otherwise it is marked for manual recovery. The History page exposes receipts for operations that created them. Do not delete either side until the paths and inventory records have been inspected; use the SQLite backup and logs when a detailed audit is needed. This behavior entered `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301).
 
 ## Want to undo a fix
 

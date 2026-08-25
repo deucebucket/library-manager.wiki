@@ -66,7 +66,7 @@ Keep automatic fixing disabled for the first run. The app refuses unsafe paths, 
 
 Keep the Docker `/data` mount backed up. **Settings → Pipeline → Backup & Restore** can download a configuration/database ZIP and creates a pre-restore backup before restoring one. These backups do not replace backups of the audiobook files themselves.
 
-The upcoming beta.161 apply-fix work in [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds durable source/destination/rollback inventories and SHA-256 hashes, with a receipt badge and inventory view on the History page. It remains under review and is not a substitute for filesystem and hardware backups.
+The beta.161 apply-fix work merged into `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds durable source/destination/rollback inventories and SHA-256 hashes, with a receipt badge and inventory view on the History page. It remains unreleased and is not a substitute for filesystem and hardware backups.
 
 ## Updating
 

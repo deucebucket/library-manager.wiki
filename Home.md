@@ -27,7 +27,7 @@ Library Manager is a local web app for scanning audiobook (and optionally ebook)
 
 ## Safe changes
 
-The app validates paths against configured roots, rejects unsafe or conflicting destinations, records history, and supports undo. The upcoming beta.161 work in [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds the #300 apply-fix handoff design: a pre-move inventory with SHA-256 file hashes, destination verification, durable operation records, startup rollback/recovery for interrupted operations, and a History-page receipt viewer. It is under review and is not an absolute guarantee against hardware or filesystem failure.
+The app validates paths against configured roots, rejects unsafe or conflicting destinations, records history, and supports undo. The beta.161 work merged into `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds the #300 apply-fix handoff design: a pre-move inventory with SHA-256 file hashes, destination verification, durable operation records, startup rollback/recovery for interrupted operations, and a History-page receipt viewer. It remains unreleased and is not an absolute guarantee against hardware or filesystem failure.
 
 ![History transfer receipts](images/transfer-receipts-history.png)
 

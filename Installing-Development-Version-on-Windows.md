@@ -23,7 +23,7 @@ python app.py
 
 Browse to `http://localhost:5757`.
 
-At this audit, `develop` reports `0.9.0-beta.160`. The `0.9.0-beta.161` apply-fix inventory/rollback design is still under review in [PR #301](https://github.com/deucebucket/library-manager/pull/301), so a normal `develop` checkout does not include it yet. Check the current release notes after updating rather than relying on this snapshot.
+At this audit, `develop` reports `0.9.0-beta.161` and includes the apply-fix inventory/rollback design merged through [PR #301](https://github.com/deucebucket/library-manager/pull/301). It remains unreleased; check the current release notes after updating rather than relying on this snapshot.
 
 ## Update the checkout
 
