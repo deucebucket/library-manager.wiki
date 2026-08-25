@@ -14,6 +14,18 @@ Documentation is part of every user-visible change. A pull request is not ready 
 8. Add or refresh screenshots when UI layout or workflow changes. Do not reuse a screenshot that shows an old tab layout, provider list, port, version, or flow.
 9. In the PR description, include the documentation files reviewed, tests and browser flows run, screenshots (when applicable), migration/rollback notes, and any intentionally omitted uncertain claim.
 
+## Enforced `develop` merge gate
+
+GitHub branch protection enforces the review workflow on `develop`:
+
+- changes must arrive through a pull request;
+- `lint`, `test`, and `version-check` must pass on a branch that is up to date with `develop`;
+- at least one approving review is required, and the last pusher cannot approve their own push;
+- new commits dismiss stale approvals;
+- every review conversation must be resolved;
+- administrators follow the same rules; and
+- force-pushes and branch deletion are blocked.
+
 ## Wiki update checklist
 
 - Home navigation reaches every maintained page.
