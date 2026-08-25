@@ -25,6 +25,10 @@ Library Manager is a local web app for scanning audiobook (and optionally ebook)
 - Lets users review queue suggestions, apply an individual fix or batch, inspect history, and undo completed moves.
 - Includes watch-folder processing, post-processing hooks, custom HTTP layers, and drop-in Python plugins.
 
+PR [#302](https://github.com/deucebucket/library-manager/pull/302) proposes an opt-in verified pre-sort before watch ingestion: multi-book splits, multipart sibling-folder merges, redundant-folder flattening, complete SHA-256 handoff inventories, verified rollback/startup recovery, and a dedicated review UI. It is under review for beta.162 and is not merged or released.
+
+![Verified pre-sort review](images/presort-review.png)
+
 ## Safe changes
 
 The app validates paths against configured roots, rejects unsafe or conflicting destinations, records history, and supports undo. The beta.161 work merged into `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301) adds the #300 apply-fix handoff design: a pre-move inventory with SHA-256 file hashes, destination verification, durable operation records, startup rollback/recovery for interrupted operations, and a History-page receipt viewer. It remains unreleased and is not an absolute guarantee against hardware or filesystem failure.

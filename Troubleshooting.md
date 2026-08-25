@@ -40,6 +40,14 @@ Stop overlapping scans/process requests and allow the current worker to finish. 
 
 Check that watch mode, source/output paths, and permissions are configured. Files younger than the configured minimum age are intentionally deferred. Hard links require the watch and output filesystems to match; when they do not, the app fails without deleting the source.
 
+## A pre-sort plan is pending or blocked (beta.162 PR)
+
+This applies only when testing [PR #302](https://github.com/deucebucket/library-manager/pull/302). Open **Pre-sort** and expand the inventory. Medium-confidence plans require manual Apply. An unassigned companion, symlink, unsupported nested entry, exact/case-variant collision, changed source, or active overlapping handoff blocks movement. Multipart sibling folders wait as a group until every part satisfies the settle time.
+
+## Pre-sort Undo is unavailable or reports manual recovery
+
+Do not delete either side. Undo requires every recorded destination to retain its expected size and SHA-256 hash and every original source to be absent. It refuses to make a partial move if both sides exist, neither side exists, or any content changed. A successful Undo returns the plan to Pending review; use **Treat as One Book** only when intentionally releasing the restored bundle to normal ingestion.
+
 ## Logs and bug reports
 
 Direct installs log to the application log. Docker users can run:

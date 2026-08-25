@@ -5,7 +5,7 @@ Documentation is part of every user-visible change. A pull request is not ready 
 ## Required change flow
 
 1. Read the current `AGENTS.md`, issue, existing docs, and affected code/templates before changing behavior.
-2. Implement the change with tests for the risky path. File operations require apply, undo, path-safety, failure, and interrupted-operation coverage as applicable.
+2. Implement the change with tests for the risky path. File operations require apply, undo, path-safety, failure, and interrupted-operation coverage as applicable. Pre-sort changes also require split, multipart merge, flatten, settle-tree, collision, unassigned-file, hash-mutation, duplicate-request, watcher-reservation, and interrupted-Undo coverage.
 3. Run focused tests, `ruff check .`, and the naming check. Run the local integration suite for workflow changes; use the actual browser UI for UI workflows.
 4. Verify the Docker build and any packaging files touched by the change.
 5. Update `CHANGELOG.md`, `README.md`, `config.example.json`, and docs when behavior/configuration/version changes require it. Keep `APP_VERSION` and public version references synchronized.
@@ -21,8 +21,10 @@ Documentation is part of every user-visible change. A pull request is not ready 
 - Configuration tables match `DEFAULT_CONFIG`, the current Library/Engine/Pipeline/Integrations Settings tabs, and secrets handling.
 - Pipeline/provider descriptions match the current provider chains and pipeline order.
 - File-operation claims distinguish history/undo from the beta.161 receipt/inventory design; never promise an absolute no-loss guarantee.
+- Pre-sort claims distinguish folder merge from audio concatenation/M4B conversion and state direct-watch-child, settle-time, unassigned-file, and downstream-Undo limits.
 - Troubleshooting advice does not recommend unsafe broad permission changes or destructive cleanup.
 - Screenshots are labeled or refreshed when they are branch/version-specific.
+- Pre-sort UI changes include current review inventory, committed receipt, and verified rollback receipt screenshots.
 - The final verification date and branch/release scope are clear.
 
 ## Release handoff
