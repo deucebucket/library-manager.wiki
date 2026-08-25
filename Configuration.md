@@ -52,7 +52,7 @@ Gemini/OpenRouter and any provider that requires credentials use secrets stored 
 
 Watch mode monitors a separate folder and can move organized items to the configured output folder (or the first library path). It can optionally use hard links, but hard links require the source and destination to be on the same filesystem. Configure an age delay so files are not processed while still downloading.
 
-PR [#302](https://github.com/deucebucket/library-manager/pull/302), under review for beta.162, adds these opt-in Watch Folder settings:
+[PR #302](https://github.com/deucebucket/library-manager/pull/302), merged into `develop` for beta.162, adds these opt-in Watch Folder settings:
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ PR [#302](https://github.com/deucebucket/library-manager/pull/302), under review
 | Skaldleita fingerprints | On | Assign ambiguous audio files by content; repeated book identities stay grouped. |
 | Settle time | 300 seconds | Require every source file and directory to remain unchanged before planning. |
 
-The Pre-sort page retains complete mappings and receipts. Medium-confidence bundles, unassigned companions, symlinks, collisions, incomplete fingerprint assignments, and active overlapping handoffs never auto-apply. These settings and routes are not available in a published release until the PR is merged and released.
+The Pre-sort page retains complete mappings and receipts. Medium-confidence bundles, unassigned companions, symlinks, collisions, incomplete fingerprint assignments, and active overlapping handoffs never auto-apply. Multi-folder flatten candidates are blocked because they may contain separate books. These settings and routes are available on `develop` but are not yet in a published release.
 
 ## Metadata embedding
 

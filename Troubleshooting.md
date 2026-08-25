@@ -40,9 +40,9 @@ Stop overlapping scans/process requests and allow the current worker to finish. 
 
 Check that watch mode, source/output paths, and permissions are configured. Files younger than the configured minimum age are intentionally deferred. Hard links require the watch and output filesystems to match; when they do not, the app fails without deleting the source.
 
-## A pre-sort plan is pending or blocked (beta.162 PR)
+## A pre-sort plan is pending or blocked (beta.162 on `develop`)
 
-This applies only when testing [PR #302](https://github.com/deucebucket/library-manager/pull/302). Open **Pre-sort** and expand the inventory. Medium-confidence plans require manual Apply. An unassigned companion, symlink, unsupported nested entry, exact/case-variant collision, changed source, or active overlapping handoff blocks movement. Multipart sibling folders wait as a group until every part satisfies the settle time.
+This applies when testing `develop` after [PR #302](https://github.com/deucebucket/library-manager/pull/302). Open **Pre-sort** and expand the inventory. Medium-confidence split plans require manual Apply. A flatten plan spanning multiple top-level nested audio folders is non-applicable because those folders may be separate books. An unassigned companion, symlink, unsupported nested entry, exact/case-variant collision, changed source, or active overlapping handoff also blocks movement. Multipart sibling folders wait as a group until every part satisfies the settle time.
 
 ## Pre-sort Undo is unavailable or reports manual recovery
 

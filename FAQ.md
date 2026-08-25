@@ -12,7 +12,7 @@ Yes. Enable series grouping to produce the familiar `Author/Series/1 - Title` st
 
 ### Does it move files or only rename folders?
 
-It can move an entire book folder or a loose media file into a generated destination. The database path is updated to the containing book folder. Current releases do not merge a non-empty destination folder; that is treated as a possible different version/narrator and is blocked. PR #302 proposes a separate, opt-in pre-sort that combines recognized multipart sibling folders into a new empty destination. That operation does not concatenate tracks or create an M4B.
+It can move an entire book folder or a loose media file into a generated destination. The database path is updated to the containing book folder. Current releases do not merge a non-empty destination folder; that is treated as a possible different version/narrator and is blocked. [PR #302](https://github.com/deucebucket/library-manager/pull/302) merged a separate, opt-in pre-sort into `develop` that combines recognized multipart sibling folders into a new empty destination. That operation does not concatenate tracks or create an M4B.
 
 ### Can I undo a fix?
 
@@ -22,11 +22,11 @@ Yes. History records the original and new paths, and the History page provides U
 
 No software can guarantee against hardware failure or outside changes. The beta.161 #300 apply-fix design improves this boundary: it records a pre-move inventory with SHA-256 file hashes, verifies the complete destination inventory, records a verified rollback or a manual-recovery state, and exposes the receipt from History. A receipt is evidence of the handoff, not a replacement for filesystem and hardware backups.
 
-PR [#302](https://github.com/deucebucket/library-manager/pull/302) applies the same principle to proposed watch pre-sort handoffs: exact per-file source/destination mappings, size/hash verification, durable progress, verified rollback, startup recovery, and full-manifest Undo preflight. It is under review, not merged or released.
+[PR #302](https://github.com/deucebucket/library-manager/pull/302) applies the same principle to watch pre-sort handoffs on `develop`: exact per-file source/destination mappings, size/hash verification, durable progress, verified rollback, startup recovery, and full-manifest Undo preflight. It is merged but not yet in a published release.
 
 ### Will pre-sort turn chapters into separate books?
 
-The proposed beta.162 flow does not auto-split ordinary chapter-like files. Explicit Book/Volume markers can create a high-confidence assignment, and files sharing the same marker or fingerprint identity remain together. Generic distinct titles require review; shared or unassigned files block apply.
+The beta.162 `develop` flow does not auto-split ordinary chapter-like files. Explicit Book/Volume markers can create a high-confidence assignment, and files sharing the same marker or fingerprint identity remain together. Generic distinct titles require review; shared or unassigned files block apply. Flattening is limited to one redundant nested wrapper; multiple top-level nested audio folders are blocked because they may be separate books.
 
 ## Metadata and AI
 

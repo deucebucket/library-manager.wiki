@@ -8,13 +8,14 @@ Watch pre-sort → scan → identify candidates → review queue → apply selec
 
 The scanner examines configured roots, ignores known system/collection structures, validates eligible audio/ebook files, and creates or updates book records. Processing can be started from the dashboard or run on the configured interval.
 
-## Verified watch pre-sort (beta.162 PR under review)
+## Verified watch pre-sort (beta.162 on `develop`)
 
-[PR #302](https://github.com/deucebucket/library-manager/pull/302) proposes an opt-in pre-sort stage for direct children of the configured watch folder. It is not merged or released. The reviewed implementation:
+[PR #302](https://github.com/deucebucket/library-manager/pull/302) merged an opt-in pre-sort stage for direct children of the configured watch folder into `develop`. It is not yet in a published release. The implementation:
 
 - splits explicit multi-book bundles, assigning multiple chapter files with the same book marker or fingerprint identity to one destination folder;
 - combines recognized `CD`/`Disc`/`Part` sibling folders into one unsuffixed folder with part-prefixed, collision-safe filenames;
-- flattens redundant nested folders without overwriting names; and
+- flattens one redundant nested wrapper without overwriting names;
+- blocks flattening when audio spans multiple top-level nested folders because they may be separate books; and
 - leaves ambiguous or partially assigned bundles pending instead of guessing.
 
 Every file and directory in a source tree must remain unchanged for the configured settle time. Apply re-hashes every regular source file, stores the exact source/destination mapping and SHA-256 receipt before the first move, verifies every destination, and records per-file progress. Failure triggers a verified compensating rollback; startup reconciles interrupted Apply or Undo operations. Duplicate operations are atomically blocked, and the normal watcher reserves both sides of an in-flight handoff.
