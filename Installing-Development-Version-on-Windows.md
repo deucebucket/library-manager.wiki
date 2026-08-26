@@ -23,7 +23,7 @@ python app.py
 
 Browse to `http://localhost:5757`.
 
-At this audit, `develop` reports `0.9.0-beta.161` and includes the apply-fix inventory/rollback design merged through [PR #301](https://github.com/deucebucket/library-manager/pull/301). It remains unreleased; check the current release notes after updating rather than relying on this snapshot.
+At the 2026-08-26 documentation audit, `develop` reports `0.9.0-beta.167`. It includes the verified apply-fix and pre-sort receipts plus the current read-only Movie/TV reconciliation foundation. It remains unreleased; check `APP_VERSION` and the current release notes after updating rather than relying on this snapshot.
 
 ## Update the checkout
 

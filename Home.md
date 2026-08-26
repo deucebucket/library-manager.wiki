@@ -2,7 +2,7 @@
 
 **Smart audiobook library organizer with multi-source metadata and AI verification.**
 
-Library Manager is a local web app for scanning audiobook (and optionally ebook) libraries, identifying incomplete or misleading metadata, and proposing safe path changes.
+Library Manager is a local web app for scanning audiobook (and optionally ebook) libraries, identifying incomplete or misleading metadata, and proposing safe path changes. The `develop` branch also contains opt-in, read-only video reconciliation and narrowly scoped media-service foundations.
 
 ## Start here
 
@@ -12,6 +12,9 @@ Library Manager is a local web app for scanning audiobook (and optionally ebook)
 - [[Docker Setup]] — Docker, Unraid, Synology, Dockge, and Portainer
 - [[Configuration]] — settings, naming templates, providers, and backups
 - [[How It Works]] — scan, identify, review, and apply flow
+- [[Video Libraries|Video-Libraries]] — beta Movie/TV reconciliation and its safety boundary
+- [[Video Organization API|Video-Organization-API]] — advanced loopback-only signed move service
+- [[Music Inspection API|Music-Inspection-API]] — advanced read-only music evidence service
 - [[Troubleshooting]] — path, permissions, provider, and recovery problems
 - [[FAQ]] — common questions
 - [[Release and PR Workflow]] — the documentation and verification checklist for changes
@@ -24,10 +27,13 @@ Library Manager is a local web app for scanning audiobook (and optionally ebook)
 - Supports series grouping, custom naming templates, narrator/version preservation, multilingual naming, optional ebook management, and optional audio metadata embedding.
 - Lets users review queue suggestions, apply an individual fix or batch, inspect history, and undo completed moves.
 - Includes watch-folder processing, post-processing hooks, custom HTTP layers, and drop-in Python plugins.
+- On `develop`, can independently enable Movie and TV dashboards that compare a configured Plex catalogue with disk without giving the browser file-move authority.
 
 [PR #302](https://github.com/deucebucket/library-manager/pull/302) merged an opt-in verified pre-sort into `develop`: multi-book splits, multipart sibling-folder merges, safe single-wrapper flattening, complete SHA-256 handoff inventories, verified rollback/startup recovery, and a dedicated review UI. This is beta.162 development behavior and is not yet in a published release.
 
 [PR #304](https://github.com/deucebucket/library-manager/pull/304) merged beta.163 ffmpeg and service-level memory containment into `develop`. Production audio probes now select audio-only streams and run behind bounded allocation, thread, process-address-space, cgroup-memory, and swap limits.
+
+Beta.164–167 added the current video foundation to `develop`: TMDb/ffprobe identification components, file-level Plex reconciliation, independently enabled Movie/TV views, a capability-bound Radarr/Jellyfin move service, and a separately signed post-move verification contract. The dashboard remains read-only. Music inspection is also read-only and runs as a separate loopback service. These development features are not in the current `main` release.
 
 ![Verified pre-sort review](images/presort-review.png)
 
@@ -42,4 +48,4 @@ The app validates paths against configured roots, rejects unsafe or conflicting 
 - [GitHub Issues](https://github.com/deucebucket/library-manager/issues) — reproducible bugs
 - [GitHub Discussions](https://github.com/deucebucket/library-manager/discussions) — questions and ideas
 
-_Wiki verification baseline: 2026-08-25. Check the release notes and repository before relying on beta-only behavior._
+_Wiki verification baseline: 2026-08-26 against `develop` beta.167 and `main` beta.157. Check the release notes and repository before relying on beta-only behavior._

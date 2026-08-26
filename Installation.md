@@ -45,7 +45,9 @@ Settings and the SQLite database are stored in the data directory. Docker users 
 
 ## Stable and development versions
 
-Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. Beta.163 entered `develop` through merged [PR #304](https://github.com/deucebucket/library-manager/pull/304); do not treat it as released until a release is published.
+Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. At the 2026-08-26 documentation audit, `main` reports beta.157 and `develop` reports beta.167. The beta.164–167 video and music service foundations are development behavior; do not treat them as released until a release is published.
+
+`python app.py` and the maintained compose setup start the main web application only. The advanced [[Music Inspection API|Music-Inspection-API]] and [[Video Organization API|Video-Organization-API]] are separate loopback services with separate configuration and are not enabled by the normal application startup.
 
 ## Running as a service
 

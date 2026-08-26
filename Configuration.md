@@ -63,6 +63,21 @@ Watch mode monitors a separate folder and can move organized items to the config
 
 The Pre-sort page retains complete mappings and receipts. Medium-confidence bundles, unassigned companions, symlinks, collisions, incomplete fingerprint assignments, and active overlapping handoffs never auto-apply. Multi-folder flatten candidates are blocked because they may contain separate books. These settings and routes are available on `develop` but are not yet in a published release.
 
+## Video and music beta settings
+
+The `develop` branch adds these opt-in media settings:
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Enable Movies | Off | Show Movie sections in the read-only Plex reconciliation dashboard. |
+| Enable TV | Off | Show TV sections in the read-only Plex reconciliation dashboard. |
+| Plex database path | Empty | Absolute path to the Plex SQLite catalogue used for reconciliation. |
+| `music_library_roots` | Empty list | Advanced API configuration mapping opaque root IDs to absolute music roots. |
+
+Movie and TV toggles do not grant move authority. The browser dashboard reports bounded, section-relative stranded and phantom findings; it does not receive the organization signing secret. See [[Video Libraries|Video-Libraries]].
+
+The music inspection route reads tags and filesystem evidence only. For a smaller deployment boundary, `read_only_music_service.py` exposes it as a separate loopback-only service. The video move service is also separate and requires a signed, one-use approval plan. See [[Music Inspection API|Music-Inspection-API]] and [[Video Organization API|Video-Organization-API]].
+
 ## Metadata embedding
 
 When enabled, verified metadata is written to supported audio tags (MP3, M4B/M4A/AAC, FLAC/Ogg/Opus, and WMA). Managed fields can be overwritten according to Settings. The default sidecar backup is `.library-manager.tags.json` in each book folder.

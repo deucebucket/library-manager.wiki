@@ -34,6 +34,8 @@ GitHub branch protection enforces the review workflow on `develop`:
 - Pipeline/provider descriptions match the current provider chains and pipeline order.
 - File-operation claims distinguish history/undo from the beta.161 receipt/inventory design; never promise an absolute no-loss guarantee.
 - Pre-sort claims distinguish folder merge from audio concatenation/M4B conversion and state direct-watch-child, settle-time, unassigned-file, and downstream-Undo limits.
+- Video claims distinguish the browser's read-only Plex reconciliation surface from the separately configured, loopback-only organization service. Mutation documentation must cover signing, one-use approval, exact provider verification, receipt privacy, rollback, and manual-recovery behavior.
+- Music inspection claims remain read-only and must not imply provider search, tag writing, rename, organization, or authority outside configured roots.
 - Troubleshooting advice does not recommend unsafe broad permission changes or destructive cleanup.
 - Screenshots are labeled or refreshed when they are branch/version-specific.
 - Pre-sort UI changes include current review inventory, committed receipt, and verified rollback receipt screenshots.
