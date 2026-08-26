@@ -11,8 +11,9 @@ Documentation is part of every user-visible change. A pull request is not ready 
 5. Update `CHANGELOG.md`, `README.md`, `config.example.json`, and docs when behavior/configuration/version changes require it. Keep `APP_VERSION` and public version references synchronized.
 6. Audit the wiki against the final branch, not the issue description: remove claims for removed features, correct paths/ports/defaults/provider names, add the user-facing behavior, and preserve useful history and navigation.
 7. Re-run documentation verification. Every command, route, setting, provider, default, screenshot, and safety claim in the changed docs must have a source in code, templates, packaging, tests, or an explicit release note.
-8. Add or refresh screenshots when UI layout or workflow changes. Do not reuse a screenshot that shows an old tab layout, provider list, port, version, or flow.
-9. In the PR description, include the documentation files reviewed, tests and browser flows run, screenshots (when applicable), migration/rollback notes, and any intentionally omitted uncertain claim.
+8. For coordinated Skaldleita contract/authentication changes, merge and deploy the server first. Before publishing or merging Library Manager, verify production `/health` reports `lm_public_access_configured: true` and the intended `min_library_manager_version`, then live-test signed success, terminal `401`/`403`, and temporary `429` behavior from the final client branch.
+9. Add or refresh screenshots when UI layout or workflow changes. Do not reuse a screenshot that shows an old tab layout, provider list, port, version, or flow.
+10. In the PR description, include the documentation files reviewed, tests and browser flows run, screenshots (when applicable), migration/rollback notes, and any intentionally omitted uncertain claim.
 
 ## Enforced `develop` merge gate
 
@@ -39,6 +40,7 @@ GitHub branch protection enforces the review workflow on `develop`:
 - Troubleshooting advice does not recommend unsafe broad permission changes or destructive cleanup.
 - Screenshots are labeled or refreshed when they are branch/version-specific.
 - Pre-sort UI changes include current review inventory, committed receipt, and verified rollback receipt screenshots.
+- Skaldleita credential/access changes refresh `images/skaldleita-shared-access-settings.png` from the final branch.
 - The final verification date and branch/release scope are clear.
 
 ## Release handoff

@@ -38,6 +38,15 @@ The default modular order is:
 
 Folder and filename hints remain a fallback for items that earlier layers cannot identify. The configured provider chains determine which available service is tried first and which are fallbacks.
 
+Beta.168 selects one Skaldleita credential before sending: the saved personal
+key, or the bundled shared key when no personal key exists. Every protected
+route is signed with the real Library Manager version. Source blocks,
+minimum-version policy, and signature validation run before key authorization;
+`401`/`403` abort the task and suppress further protected metadata/audio
+workflow traffic until restart or explicit personal-key replacement/removal.
+Settings key validation reports rejection without arming that workflow state.
+`429` remains recoverable after its retry delay.
+
 ## Candidate checks
 
 Results are compared with the current title, author hints, language preference, and series information. Garbage title/author matches, placeholder authors, and third-party summary/derivative matches are rejected unless the source itself clearly indicates that the item is a summary. Uncertain or drastic changes are held for review according to the safety settings.

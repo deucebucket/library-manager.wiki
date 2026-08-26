@@ -32,6 +32,21 @@ Enable series grouping, confirm the title/series metadata, and run a deep rescan
 
 Check the selected provider, model ID, endpoint reachability, and credentials in Settings. The request limiter defaults to 200 requests/hour and can be adjusted between 10 and 500. Wait for provider backoff/circuit-breaker recovery before repeatedly retrying a batch.
 
+## Skaldleita denied this client
+
+Use Library Manager `0.9.0-beta.168` or newer. Older Docker/Unraid builds can
+report an invalid client version and are intentionally denied before matching
+work begins. A `401` means the selected credential was rejected; a `403` means
+the client, version, signature, or source address was denied. Both are terminal
+for protected metadata/audio workflows so a broken instance cannot keep looping
+or downgrade from a rejected personal key to the shared key. Settings validation
+reports a rejected saved key without arming that terminal workflow state.
+
+Update Library Manager and restart the app, or explicitly replace/remove the
+saved personal key in Settings to clear the workflow denial state. A `429` is
+temporary; wait for its displayed `Retry-After` interval rather than repeatedly
+clicking Search or restarting.
+
 ## Database locked or worker appears stuck
 
 Stop overlapping scans/process requests and allow the current worker to finish. Restart the app if the lock persists, then inspect logs for the first error. Keep only one active worker per data directory.

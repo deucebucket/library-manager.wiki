@@ -34,13 +34,26 @@ The beta.162 `develop` flow does not auto-split ordinary chapter-like files. Exp
 
 Skaldleita/BookDB, Audnexus, OpenLibrary, Google Books, and Hardcover can contribute metadata. Candidate validation filters garbage, mismatched authors, placeholders, and third-party summary/derivative matches.
 
+### Do I need to register for a Skaldleita key?
+
+No on Library Manager `0.9.0-beta.168` or newer. When no personal key is saved,
+Library Manager uses a bundled credential limited to 300 requests/hour per
+source IP. A personal key remains optional and permits 300 requests/hour per
+key, but provides a dedicated credential and email-based recovery. Audio
+identification also allows 10 uploads/minute per source IP and 100 GPU jobs/hour
+per authenticated caller.
+
+Skaldleita still applies source blocks, minimum-version policy, and signed-client
+verification before authorizing either key. A rejected personal credential is
+never retried with the shared credential.
+
 ### Which AI providers are supported?
 
 Gemini, OpenRouter, Ollama, and llama.cpp/OpenAI-compatible servers. Provider chains and model IDs are configured in Settings. Local endpoints must be reachable from the app process; in Docker, `localhost` points to the container.
 
 ### Can I use it without an AI key?
 
-You can use local AI endpoints without a hosted key, subject to their own setup. Metadata services may have separate credential requirements.
+You can use local AI endpoints without a hosted key, subject to their own setup. The default hosted Skaldleita integration needs no signup on beta.168 or newer; other metadata services may have separate credential requirements.
 
 ## Library behavior
 

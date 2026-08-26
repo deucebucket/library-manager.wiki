@@ -48,6 +48,31 @@ AI choices are:
 
 Gemini/OpenRouter and any provider that requires credentials use secrets stored server-side. Ollama and compatible local servers can run without a key. Model lists are loaded from provider endpoints when available; a model ID can also be entered manually. In Docker, `localhost` in a provider URL means the container, not the host.
 
+### Skaldleita access (beta.168 on `develop`)
+
+No signup is required for the default hosted Skaldleita service. When
+`bookdb_api_key` is empty, Library Manager selects its bundled shared credential
+before sending the request. Shared access is limited to 300 requests/hour per
+source IP. A personal key is optional, allows 300 requests/hour per key, and is
+never retried with the shared key after a rejection. Audio identification also
+allows 10 uploads/minute per source IP and 100 GPU jobs/hour per authenticated
+caller.
+
+Every protected route receives signed client/version headers. The hosted service
+requires Library Manager `0.9.0-beta.168` or newer because beta.168 is the first
+Docker/Unraid build that signs the real version from the `python app.py`
+entrypoint. Source blocks, minimum-version policy, and signature checks run
+before either credential is authorized. `401`/`403` responses are terminal for
+protected metadata/audio workflows until restart or explicit personal-key
+replacement/removal; Settings validation reports rejection without arming that
+state. `429` follows the server `Retry-After` delay.
+
+Custom/self-hosted Skaldleita deployments must set
+`SKALDLEITA_LM_PUBLIC_KEY` to the matching bundled credential. If it is absent,
+shared access is disabled even when the Library Manager client is beta.168+.
+
+![Optional personal key and no-signup shared access](images/skaldleita-shared-access-settings.png)
+
 ## Watch folder
 
 Watch mode monitors a separate folder and can move organized items to the configured output folder (or the first library path). It can optionally use hard links, but hard links require the source and destination to be on the same filesystem. Configure an age delay so files are not processed while still downloading.

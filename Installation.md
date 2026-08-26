@@ -43,9 +43,18 @@ Open `http://localhost:5757`.
 
 Settings and the SQLite database are stored in the data directory. Docker users should persist `/data`; direct installs use the app data directory selected by the configuration module.
 
+On Library Manager `0.9.0-beta.168` or newer, the default hosted Skaldleita
+metadata/audio service does not require signup. It uses a bundled credential
+limited per source IP when no personal key is saved. A custom/self-hosted
+Skaldleita deployment must set `SKALDLEITA_LM_PUBLIC_KEY` to the matching
+bundled credential or shared access is disabled. Saved personal values live in
+`secrets.json`; Settings does not render them back to the browser and the app
+does not log them. Provider credentials are still required for hosted AI
+services when their provider requires them.
+
 ## Stable and development versions
 
-Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. At the 2026-08-26 documentation audit, `main` reports beta.157 and `develop` reports beta.167. The beta.164–167 video and music service foundations are development behavior; do not treat them as released until a release is published.
+Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. At the 2026-08-26 documentation audit, `main` reports beta.157 and `develop` reports beta.168. The beta.164–167 video/music foundations and beta.168 no-signup Skaldleita access are development behavior; do not treat them as released until a release is published.
 
 `python app.py` and the maintained compose setup start the main web application only. The advanced [[Music Inspection API|Music-Inspection-API]] and [[Video Organization API|Video-Organization-API]] are separate loopback services with separate configuration and are not enabled by the normal application startup.
 
