@@ -22,7 +22,7 @@ Yes. History records the original and new paths, and the History page provides U
 
 No software can guarantee against hardware failure or outside changes. The beta.161 #300 apply-fix design improves this boundary: it records a pre-move inventory with SHA-256 file hashes, verifies the complete destination inventory, records a verified rollback or a manual-recovery state, and exposes the receipt from History. A receipt is evidence of the handoff, not a replacement for filesystem and hardware backups.
 
-[PR #302](https://github.com/deucebucket/library-manager/pull/302) applies the same principle to watch pre-sort handoffs on `develop`: exact per-file source/destination mappings, size/hash verification, durable progress, verified rollback, startup recovery, and full-manifest Undo preflight. It is merged but not yet in a published release.
+[PR #302](https://github.com/deucebucket/library-manager/pull/302) applies the same principle to watch pre-sort handoffs (since beta.162): exact per-file source/destination mappings, size/hash verification, durable progress, verified rollback, startup recovery, and full-manifest Undo preflight. It is merged but not yet in a published release.
 
 ### Will pre-sort turn chapters into separate books?
 

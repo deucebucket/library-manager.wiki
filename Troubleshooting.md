@@ -18,7 +18,7 @@ Common reasons include an existing non-empty destination, a destination assigned
 
 ## An interrupted apply or rollback is reported
 
-On `develop` builds at beta.161 or newer, restart recovery checks interrupted `applying` operations and their source/destination/rollback inventories. If the complete inventory can be restored, the item returns to pending; otherwise it is marked for manual recovery. The History page exposes receipts for operations that created them. Do not delete either side until the paths and inventory records have been inspected; use the SQLite backup and logs when a detailed audit is needed. This behavior entered `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301).
+On beta.161 or newer (released in beta.192), restart recovery checks interrupted `applying` operations and their source/destination/rollback inventories. If the complete inventory can be restored, the item returns to pending; otherwise it is marked for manual recovery. The History page exposes receipts for operations that created them. Do not delete either side until the paths and inventory records have been inspected; use the SQLite backup and logs when a detailed audit is needed. This behavior came in with [PR #301](https://github.com/deucebucket/library-manager/pull/301).
 
 ## Want to undo a fix
 
@@ -55,7 +55,7 @@ Stop overlapping scans/process requests and allow the current worker to finish. 
 
 Check that watch mode, source/output paths, and permissions are configured. Files younger than the configured minimum age are intentionally deferred. Hard links require the watch and output filesystems to match; when they do not, the app fails without deleting the source.
 
-## A pre-sort plan is pending or blocked (beta.162 on `develop`)
+## A pre-sort plan is pending or blocked (since beta.162)
 
 This applies when testing `develop` after [PR #302](https://github.com/deucebucket/library-manager/pull/302). Open **Pre-sort** and expand the inventory. Medium-confidence split plans require manual Apply. A flatten plan spanning multiple top-level nested audio folders is non-applicable because those folders may be separate books. An unassigned companion, symlink, unsupported nested entry, exact/case-variant collision, changed source, or active overlapping handoff also blocks movement. Multipart sibling folders wait as a group until every part satisfies the settle time.
 

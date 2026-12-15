@@ -54,7 +54,7 @@ services when their provider requires them.
 
 ## Stable and development versions
 
-Use a tagged release or `main` for stable deployments. `develop` contains unreleased work and may change. At the 2026-08-26 documentation audit, `main` reports beta.157 and `develop` reports beta.168. The beta.164–167 video/music foundations and beta.168 no-signup Skaldleita access are development behavior; do not treat them as released until a release is published.
+Use `main` (the `:latest` image) for stable deployments. `develop` holds work that has not been released yet and may change. As of the 2026-12-15 release, `main` reports beta.192. That release includes the beta.164–167 video/music foundations and beta.168 no-signup Skaldleita access. Builds older than beta.168, including the previous release beta.157, are refused by Skaldleita.
 
 `python app.py` and the maintained compose setup start the main web application only. The advanced [[Music Inspection API|Music-Inspection-API]] and [[Video Organization API|Video-Organization-API]] are separate loopback services with separate configuration and are not enabled by the normal application startup.
 

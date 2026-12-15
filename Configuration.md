@@ -48,7 +48,7 @@ AI choices are:
 
 Gemini/OpenRouter and any provider that requires credentials use secrets stored server-side. Ollama and compatible local servers can run without a key. Model lists are loaded from provider endpoints when available; a model ID can also be entered manually. In Docker, `localhost` in a provider URL means the container, not the host.
 
-### Skaldleita access (beta.168 on `develop`)
+### Skaldleita access (beta.168 and newer)
 
 No signup is required for the default hosted Skaldleita service. When
 `bookdb_api_key` is empty, Library Manager selects its bundled shared credential
@@ -115,4 +115,4 @@ Post-processing hooks can run a command or webhook after a successful rename. Cu
 
 **Settings → Pipeline → Backup & Restore** can download a ZIP containing available configuration/database files and restore a ZIP. Before restore, the app creates a timestamped pre-restore backup. Restart after restoring.
 
-Apply-fix operations are recorded in history and can be undone. The beta.161 #300 work merged into `develop` through [PR #301](https://github.com/deucebucket/library-manager/pull/301) additionally records source, destination, and rollback inventories with SHA-256 file hashes in `file_operations` and `file_operation_inventory`; the History page exposes a receipt badge and inventory modal for operations that have a receipt. This behavior remains unreleased until a release is published.
+Apply-fix operations are recorded in history and can be undone. The beta.161 #300 work, added through [PR #301](https://github.com/deucebucket/library-manager/pull/301) additionally records source, destination, and rollback inventories with SHA-256 file hashes in `file_operations` and `file_operation_inventory`; the History page exposes a receipt badge and inventory modal for operations that have a receipt. This behavior remains unreleased until a release is published.

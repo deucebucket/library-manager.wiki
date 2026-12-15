@@ -13,7 +13,7 @@ Results are limited to 500 findings of each type and display paths relative to t
 
 ## Enable reconciliation
 
-On `develop`, open **Settings → Library → Video Libraries**:
+In beta.165 and newer, open **Settings → Library → Video Libraries**:
 
 1. Enable Movies, TV, or both.
 2. Enter an absolute path to a Plex SQLite catalogue that the Library Manager process can read.
@@ -30,4 +30,4 @@ The experimental move coordinator is a separate loopback-only service described 
 
 ## Development status
 
-The foundation was integrated across beta.164–167 on `develop`. Current components include deterministic naming, a TMDb/ffprobe identification slice, Plex file reconciliation, the read-only dashboard, and the separately verified organization contract. Live deployment acceptance and a reviewed UI-to-service approval handoff remain follow-up work. These features are not in `main` beta.157.
+The foundation arrived in beta.164–167 and has been released since beta.192. Current components include deterministic naming, a TMDb/ffprobe identification slice, Plex file reconciliation, the read-only dashboard, and the separately verified organization contract. Live deployment acceptance and a reviewed UI-to-service approval handoff remain follow-up work.

@@ -8,7 +8,7 @@ Watch pre-sort → scan → identify candidates → review queue → apply selec
 
 The scanner examines configured roots, ignores known system/collection structures, validates eligible audio/ebook files, and creates or updates book records. Processing can be started from the dashboard or run on the configured interval.
 
-## Verified watch pre-sort (beta.162 on `develop`)
+## Verified watch pre-sort (since beta.162)
 
 [PR #302](https://github.com/deucebucket/library-manager/pull/302) merged an opt-in pre-sort stage for direct children of the configured watch folder into `develop`. It is not yet in a published release. The implementation:
 
@@ -55,9 +55,9 @@ Results are compared with the current title, author hints, language preference, 
 
 After a suggestion is approved, the app builds a sanitized destination inside a configured library/watch root. It can move a complete folder or a loose media file into a generated book folder. The database path, history, and queue are updated as part of the apply operation; metadata embedding and post-processing hooks run as separate optional work after a successful apply.
 
-## Apply-fix handoff receipts (beta.161 on `develop`)
+## Apply-fix handoff receipts (since beta.161)
 
-Merged [PR #301](https://github.com/deucebucket/library-manager/pull/301) added the #300 safety design to `develop`; it remains unreleased:
+Merged [PR #301](https://github.com/deucebucket/library-manager/pull/301) added the #300 safety design (released in beta.192):
 
 1. Preflight rejects unsafe roots, existing file collisions, and known database path collisions.
 2. Before changing the filesystem, the app stores a durable operation row and a complete source inventory.
